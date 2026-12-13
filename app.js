@@ -241,6 +241,7 @@ const quickChips = [...document.querySelectorAll("[data-example]")];
 const number = new Intl.NumberFormat("ko-KR");
 const draftKey = "itdi-preview-projects";
 let draftProjects = loadDrafts();
+const draftProjectFiles = new Map();
 let matchBrief = "";
 const demoMessages = new Map();
 const demoOrders = new Set();
@@ -702,11 +703,15 @@ function recommend() {
 
 function request() {
   view.innerHTML = heading("PROJECT REQUEST","프로젝트 의뢰","필요한 결과물과 예산을 알려주면 디자이너가 의뢰 내용을 이해하기 쉬워요.") +
-    '<p class="notice">등록 흐름을 살펴보는 초안이에요. 입력한 내용은 현재 브라우저 탭에만 저장돼요.</p>' +
+    '<p class="notice">등록 흐름을 살펴보는 초안이에요. 입력한 내용은 현재 브라우저 탭에만 저장되고, 첨부 파일은 새로고침하면 사라져요.</p>' +
     '<form class="flow-form" id="request-form"><section class="panel form-fields"><h2>어떤 디자인이 필요한가요?</h2>' +
     '<label class="field">프로젝트 제목<input name="title" required maxlength="80" placeholder="예) 신규 카페 로고와 메뉴판 디자인"></label>' +
     '<label class="field">디자인 분야<select name="category" required>' + categoryOptions("", "분야를 선택해주세요") + '</select></label>' +
-    '<label class="field">상세 내용<textarea name="description" required maxlength="1500" rows="4" placeholder="어디에 쓰나요? 어떤 결과물이 필요한가요? 원하는 분위기가 있나요?"></textarea></label></section>' +
+    '<label class="field">상세 내용<textarea name="description" required maxlength="1500" rows="4" placeholder="어디에 쓰나요? 어떤 결과물이 필요한가요? 원하는 분위기가 있나요?"></textarea></label>' +
+    '<div class="composer-actions"><label class="attach-control">＋ 파일 첨부<input id="request-files" type="file" multiple aria-describedby="request-file-limit"></label>' +
+    '<span id="request-file-limit"><small>파일당 20MB · 최대 5개</small></span></div>' +
+    '<div class="attachment-pending" id="request-file-list" aria-live="polite"></div>' +
+    '<p class="error" id="request-file-error" role="alert" hidden></p></section>' +
     '<section class="panel form-fields"><h2>예산과 일정은 어떻게 되나요?</h2><div class="form-row">' +
     '<label class="field">최소 예산 (원)<input name="minimum" required inputmode="numeric" maxlength="12" placeholder="300,000"></label>' +
     '<label class="field">최대 예산 (원)<input name="maximum" required inputmode="numeric" maxlength="12" placeholder="600,000" aria-describedby="budget-error"></label></div>' +
@@ -715,6 +720,40 @@ function request() {
     '<div><p>등록하면 제목, 분야, 예산, 희망 납품일이 프로젝트 목록에 표시돼요.</p><div class="actions">' +
     '<button class="button primary" type="submit">프로젝트 등록하기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></button>' + action("#projects","프로젝트 목록","outline") + '</div></div></form>';
   const form = view.querySelector("#request-form");
+  const fileInput = form.querySelector("#request-files");
+  const fileList = form.querySelector("#request-file-list");
+  const fileError = form.querySelector("#request-file-error");
+  const attachments = [];
+  function renderAttachments() {
+    fileList.innerHTML = attachments.map((file, index) => {
+      const name = escapeHtml(file.name);
+      return '<span>' + name + '<button type="button" data-remove-file="' + index +
+        '" aria-label="' + name + ' 첨부 취소">×</button></span>';
+    }).join("");
+  }
+  fileInput.addEventListener("change", () => {
+    let rejected = false;
+    for (const file of fileInput.files) {
+      if (file.size > 20 * 1024 * 1024 || attachments.length >= 5) {
+        rejected = true;
+        continue;
+      }
+      attachments.push(file);
+    }
+    fileInput.value = "";
+    fileError.textContent = rejected ? "파일당 20MB 이하, 최대 5개까지 첨부할 수 있어요." : "";
+    fileError.hidden = !rejected;
+    renderAttachments();
+  });
+  fileList.addEventListener("click", event => {
+    const button = event.target.closest("[data-remove-file]");
+    if (!button) return;
+    const index = Number(button.dataset.removeFile);
+    attachments.splice(index, 1);
+    fileError.hidden = true;
+    renderAttachments();
+    (fileList.querySelectorAll("button")[index] ?? fileInput).focus();
+  });
   const minimum = form.elements.minimum;
   const maximum = form.elements.maximum;
   const error = view.querySelector("#budget-error");
@@ -749,6 +788,7 @@ function request() {
     const project = {id:"draft-" + Date.now(), title:form.elements.title.value.trim(), category:Number(form.elements.category.value),
       description:form.elements.description.value.trim(), min:valueOf(minimum), max:valueOf(maximum), date:form.elements.deadline.value, proposals:[]};
     draftProjects = [project, ...draftProjects];
+    if (attachments.length) draftProjectFiles.set(project.id, attachments);
     saveDrafts();
     location.hash = "#registered/" + project.id;
   });
@@ -793,10 +833,14 @@ function projectDetail(id) {
   const isDraft = id.startsWith("draft-");
   const proposals = project.proposals ?? [];
   const decided = project.selected !== undefined;
+  const attachments = draftProjectFiles.get(id) ?? [];
+  const attachmentList = attachments.length ? '<h3>첨부 파일</h3><ul class="attachment-pending">' +
+    attachments.map((file, index) => '<li><button type="button" class="button outline" data-download-project-file="' +
+      index + '">' + escapeHtml(file.name) + ' 다운로드</button></li>').join("") + '</ul>' : '';
   view.innerHTML = heading("PROJECT DETAIL",project.title,categoryName(project.category) + (isDraft ? " · 내 의뢰" : " · 예시 의뢰"),"projects","프로젝트 찾기") +
     '<div class="detail-layout"><section class="panel"><h2>의뢰 내용</h2><p class="project-description">' + escapeHtml(project.description) +
     '</p><dl class="summary"><div><dt>예산</dt><dd>' + projectBudget(project) + '</dd></div><div><dt>희망 납품일</dt><dd>' +
-    escapeHtml(project.date || "협의") + '</dd></div></dl></section><div class="stack"><section class="panel"><h2>받은 제안</h2>' +
+    escapeHtml(project.date || "협의") + '</dd></div></dl>' + attachmentList + '</section><div class="stack"><section class="panel"><h2>받은 제안</h2>' +
     (proposals.length ? proposals.map((proposal,index) => '<div class="panel"><h3>예시 제안 ' + (index+1) + '</h3><p>' +
       number.format(proposal.amount) + '원 · ' + escapeHtml(proposal.period) + '</p><p class="project-description">' + escapeHtml(proposal.message) + '</p>' +
       (!decided ? '<div class="actions"><button class="button outline" type="button" data-select-proposal="' + index + '">이 제안 선택</button></div>' :
@@ -806,6 +850,17 @@ function projectDetail(id) {
       '<label class="field">예상 기간<input name="period" maxlength="25" required placeholder="예) 2주"></label>' +
       '<label class="field">제안 내용<textarea name="message" rows="3" maxlength="500" required></textarea></label>' +
       '<button class="button primary" type="submit">예시 제안 저장</button></form>' : '') + '</div></div>';
+  view.querySelectorAll("[data-download-project-file]").forEach(button => {
+    button.addEventListener("click", () => {
+      const file = attachments[Number(button.dataset.downloadProjectFile)];
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file.name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+  });
   const form = view.querySelector("#proposal-form");
   form?.addEventListener("submit", event => {
     event.preventDefault();
