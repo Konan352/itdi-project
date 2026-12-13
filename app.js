@@ -476,7 +476,7 @@ function creativeCard(person, type) {
 }
 
 function designerCatalog(category) {
-  view.innerHTML = "<div id=\"itdi-designers\" lang=\"ko\">\n  <a class=\"home\" href=\"#home\" aria-label=\"홈으로\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7\"/></svg></a>\n  <header><p class=\"eyebrow\">DESIGNERS</p><h1>디자이너 찾기</h1><p>전문 분야와 대표 작업을 살펴보세요.</p></header>\n  <section class=\"featured\" aria-labelledby=\"itdi-feature-title\">\n    <h2 id=\"itdi-feature-title\">이달의 디자이너</h2>\n    <div class=\"shelf\"></div>\n    <div class=\"pages\" aria-label=\"이달의 디자이너 페이지\"></div>\n  </section>\n  <section aria-label=\"디자이너 검색\">\n    <div class=\"designer-search-area\">\n    <form class=\"designer-search\">\n      <input type=\"search\" autocomplete=\"off\" aria-controls=\"itdi-search-history\" aria-label=\"디자이너 검색\" placeholder=\"원하는 디자이너를 찾아보세요\">\n      <button type=\"button\" class=\"filter-toggle\" aria-controls=\"itdi-filters\" aria-expanded=\"false\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h8m4 0h6M3 17h4m4 0h10\"/><circle cx=\"13\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg> 필터</button>\n      <button type=\"submit\" aria-label=\"검색\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg></button>\n    </form>\n    <div id=\"itdi-search-history\" class=\"designer-history\" aria-label=\"최근 검색어\" hidden></div>\n    </div>\n    <div class=\"chips fast\" aria-label=\"빠른 분류\"></div>\n    <form id=\"itdi-filters\" hidden>\n      <div class=\"filter-heading\"><h2>상세 필터</h2><button type=\"button\" class=\"close-filter\" aria-label=\"필터 닫기\">×</button></div>\n      <fieldset><legend>분류</legend><div class=\"chips categories\"></div></fieldset>\n      <fieldset><legend>지역</legend><div class=\"chips regions\"></div></fieldset>\n      <fieldset><legend>예산</legend>\n        <div class=\"budget\"><label><input type=\"number\" name=\"min\" min=\"0\" step=\"any\" aria-label=\"최소 예산\" placeholder=\"최소 금액\"> 원</label><span>~</span><label><input type=\"number\" name=\"max\" min=\"0\" step=\"any\" aria-label=\"최대 예산\" placeholder=\"최대 금액\"> 원</label></div>\n        <div class=\"chips presets\"><button type=\"button\" data-max=\"500000\">50만 원 이하</button><button type=\"button\" data-max=\"1000000\">100만 원 이하</button><button type=\"button\" data-max=\"3000000\">300만 원 이하</button></div>\n      </fieldset>\n      <fieldset><legend>협업 방식</legend><div class=\"chips collaboration\"></div></fieldset>\n      <fieldset><legend>키워드</legend><input name=\"keyword\" type=\"search\" aria-label=\"키워드\" placeholder=\"디자이너, 작업 이름, 해시태그로 검색\"></fieldset>\n      <div class=\"designer-filter-actions\"><button type=\"reset\">초기화</button><button class=\"primary\" type=\"submit\">필터 적용</button></div>\n    </form>\n    <p class=\"status\" role=\"status\" hidden></p>\n    <div class=\"results\"></div>\n  </section>\n  <dialog aria-labelledby=\"itdi-profile-title\"><form method=\"dialog\"><button aria-label=\"프로필 닫기\">×</button></form><div class=\"profile\"></div></dialog>\n</div>\n";
+  view.innerHTML = "<div id=\"itdi-designers\" class=\"browse-page\" lang=\"ko\">" + heading("DESIGNERS","디자이너 찾기","전문 분야와 대표 작업을 살펴보세요.") + "\n  <section aria-label=\"디자이너 검색\">\n    <div class=\"designer-search-area\">\n    <form class=\"designer-search\">\n      <input type=\"search\" autocomplete=\"off\" aria-controls=\"itdi-search-history\" aria-label=\"디자이너 검색\" placeholder=\"원하는 디자이너를 찾아보세요\">\n      <button type=\"button\" class=\"filter-toggle\" aria-controls=\"itdi-filters\" aria-expanded=\"false\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h8m4 0h6M3 17h4m4 0h10\"/><circle cx=\"13\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg> 필터</button>\n      <button type=\"submit\" aria-label=\"검색\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg></button>\n    </form>\n    <div id=\"itdi-search-history\" class=\"designer-history\" aria-label=\"최근 검색어\" hidden></div>\n    </div>\n    <div class=\"chips fast browse-chips\" aria-label=\"빠른 분류\"></div>\n    <form id=\"itdi-filters\" hidden>\n      <div class=\"filter-heading\"><h2>상세 필터</h2><button type=\"button\" class=\"close-filter\" aria-label=\"필터 닫기\">×</button></div>\n      <fieldset><legend>분류</legend><div class=\"chips categories\"></div></fieldset>\n      <fieldset><legend>지역</legend><div class=\"chips regions\"></div></fieldset>\n      <fieldset><legend>예산</legend>\n        <div class=\"budget\"><label><input type=\"number\" name=\"min\" min=\"0\" step=\"any\" aria-label=\"최소 예산\" placeholder=\"최소 금액\"> 원</label><span>~</span><label><input type=\"number\" name=\"max\" min=\"0\" step=\"any\" aria-label=\"최대 예산\" placeholder=\"최대 금액\"> 원</label></div>\n        <div class=\"chips presets\"><button type=\"button\" data-max=\"500000\">50만 원 이하</button><button type=\"button\" data-max=\"1000000\">100만 원 이하</button><button type=\"button\" data-max=\"3000000\">300만 원 이하</button></div>\n      </fieldset>\n      <fieldset><legend>협업 방식</legend><div class=\"chips collaboration\"></div></fieldset>\n      <fieldset><legend>키워드</legend><input name=\"keyword\" type=\"search\" aria-label=\"키워드\" placeholder=\"디자이너, 작업 이름, 해시태그로 검색\"></fieldset>\n      <div class=\"designer-filter-actions\"><button type=\"reset\">초기화</button><button class=\"primary\" type=\"submit\">필터 적용</button></div>\n    </form>\n    <p class=\"status\" role=\"status\" hidden></p>\n    <div class=\"results browse-grid\"></div>\n  </section>\n  <section class=\"designer-featured\" aria-labelledby=\"itdi-feature-title\">\n    <h2 id=\"itdi-feature-title\">이달의 디자이너</h2>\n    <div class=\"shelf\"></div>\n    <div class=\"pages\" aria-label=\"이달의 디자이너 페이지\"></div>\n  </section>\n  <dialog aria-labelledby=\"itdi-profile-title\"><form method=\"dialog\"><button aria-label=\"프로필 닫기\">×</button></form><div class=\"profile\"></div></dialog>\n</div>\n";
 
   const root = document.getElementById('itdi-designers');
   const get = selector => root.querySelector(selector);
@@ -568,14 +568,11 @@ function designerCatalog(category) {
     const status = get('.status');
     status.textContent = matches.length ? '' : '조건에 맞는 디자이너가 없어요.';
     status.hidden = matches.length > 0;
-    get('.results').replaceChildren(...matches.map(person => {
-      const card = document.createElement('article');
-      card.className = 'result-card';
-      card.innerHTML = '<div class="portfolio-cover">' + cover(person) + designerSaveButton(person) +
-        '</div><div class="result-info"><p class="work-title">' + person.title + '</p><p class="intro">' + person.intro + '</p><p class="price">' +
-        designerPrice(person) + '</p><a class="profile-link" href="#designer/' + person.id + '" aria-label="' + person.name + ' 프로필 보기">프로필 보기 ↗</a></div>';
-      return card;
-    }));
+    get('.results').innerHTML = matches.map(person => browseCard({
+      media: art(person), bookmark: designerSaveButton(person), title: person.title,
+      description: person.intro, meta: designerPrice(person), href: "#designer/" + person.id,
+      linkLabel: "프로필 보기", linkName: person.name + " 프로필 보기"
+    })).join("");
   }
   function setFilterOpen(open) {
     filters.hidden = !open;
@@ -685,52 +682,72 @@ function designerCatalog(category) {
 
 }
 
+function browseCard({media = "", bookmark = "", category = "", title, description = "", meta = "", href, linkLabel, linkName = linkLabel}) {
+  return '<article class="browse-card">' +
+    (media ? '<div class="portfolio-cover browse-media"><a href="' + href + '" aria-label="' + escapeHtml(linkName) + '">' +
+      media + '</a>' + bookmark + '</div>' : '') +
+    '<div class="browse-card-body">' +
+    (category ? '<p class="browse-category">' + escapeHtml(category) + '</p>' : '') +
+    '<h2><a href="' + href + '">' + escapeHtml(title) + '</a></h2>' +
+    (description ? '<p class="browse-description">' + escapeHtml(description) + '</p>' : '') +
+    (meta ? '<p class="browse-meta">' + escapeHtml(meta) + '</p>' : '') +
+    '<a class="browse-card-link" href="' + href + '" aria-label="' + escapeHtml(linkName) + '">' +
+    escapeHtml(linkLabel) + ' ↗</a></div></article>';
+}
+
+function browseSearch(placeholder, category = "") {
+  return '<div class="browse-controls"><div class="browse-search-row">' +
+    '<input type="search" class="browse-search-input" aria-label="검색" placeholder="' + escapeHtml(placeholder) + '">' +
+    '<select class="browse-select" aria-label="디자인 분야">' + categoryOptions(category) + '</select></div>' +
+    '<div class="browse-chips" aria-label="빠른 분류">' +
+    [["","전체"], ...categories.slice(0,8).map(([label], index) => [String(index),label])]
+      .map(([value,label]) => '<button type="button" data-browse-field="' + value + '" aria-pressed="false">' + escapeHtml(label) + '</button>').join("") +
+    '</div></div>';
+}
+
+function bindBrowseSearch(render) {
+  const search = view.querySelector(".browse-search-input");
+  const category = view.querySelector(".browse-select");
+  const chips = [...view.querySelectorAll("[data-browse-field]")];
+  function update() {
+    chips.forEach(chip => chip.setAttribute("aria-pressed", String(chip.dataset.browseField === category.value)));
+    render(search.value.trim().toLowerCase(), category.value);
+  }
+  search.addEventListener("input", update);
+  category.addEventListener("change", update);
+  chips.forEach(chip => chip.addEventListener("click", () => {
+    category.value = chip.dataset.browseField;
+    update();
+  }));
+  update();
+}
+
 function catalog(type, category = "") {
-  if (type === "portfolio") savedWorks = readSavedWorks();
-  const content = {
-    services:["SERVICES","서비스 찾기","필요한 작업과 조건을 비교해보세요."],
-    designers:["DESIGNERS","디자이너 찾기","전문 분야와 대표 작업을 살펴보세요."],
-    portfolio:["PORTFOLIO","포트폴리오","디자이너의 작업을 분야별로 살펴보세요."]
-  };
   const isPortfolio = type === "portfolio";
-  const chips = [["","전체"],["0","로고·브랜딩"],["3","웹·UI/UX"],["1","편집·인쇄"],["5","패키지"],["6","일러스트"]];
-  view.innerHTML = (isPortfolio ? '<div class="portfolio-page">' +
-    heading("PORTFOLIO","좋은 디자인에서, 다음 프로젝트의 시작을.","다양한 디자이너의 작업에서 새로운 가능성을 발견해 보세요.").replace("디자인에서, 다음", "디자인에서,<br>다음") +
-    '<div class="portfolio-controls"><label class="field portfolio-search">작업 검색<input type="search" id="catalog-search" placeholder="어떤 디자인을 찾고 계신가요?"></label>' +
-    '<div class="portfolio-filter-row"><div class="portfolio-chips" aria-label="주요 디자인 분야">' +
-    chips.map(([value,label]) => '<button type="button" data-field="' + value + '" aria-pressed="' + (category === value) + '">' + label + '</button>').join("") +
-    '</div><label class="field portfolio-select">전체 분야<select id="catalog-category">' + categoryOptions(category) + '</select></label></div></div>' +
-    '<div class="portfolio-list-heading"><h2>다양한 작업을 만나보세요</h2><p id="portfolio-count"></p></div>'
-    : heading(...content[type]) +
-    '<p class="notice">디자인 초안에 사용한 예시 데이터예요.</p><div class="filters">' +
-    '<label class="field">검색<input type="search" id="catalog-search" placeholder="이름, 분야, 작업명 검색"></label>' +
-    '<label class="field">분야<select id="catalog-category">' + categoryOptions(category) + '</select></label></div>') +
-    '<div id="catalog-results" aria-live="polite" class="' + (isPortfolio ? "portfolio-gallery" : "") + '"></div>' + (isPortfolio ? '</div>' : '');
-  const search = view.querySelector("#catalog-search");
-  const select = view.querySelector("#catalog-category");
+  if (isPortfolio) savedWorks = readSavedWorks();
+  const title = isPortfolio ? "포트폴리오 찾기" : "서비스 찾기";
+  const description = isPortfolio ? "전문 분야별 포트폴리오와 대표 작업을 살펴보세요." : "필요한 작업과 조건을 비교해보세요.";
+  category = /^\d+$/.test(category) && Number(category) < categories.length ? String(Number(category)) : "";
+  view.innerHTML = '<div class="browse-page">' +
+    heading(isPortfolio ? "PORTFOLIO" : "SERVICES", title, description) +
+    browseSearch(isPortfolio ? "찾고 싶은 작업을 검색해보세요" : "원하는 디자인 서비스를 찾아보세요", category) +
+    '<div class="browse-grid" id="catalog-results" aria-live="polite"></div></div>';
   const results = view.querySelector("#catalog-results");
-  function filter() {
-    const query = search.value.trim().toLowerCase();
+  bindBrowseSearch((query, field) => {
     const matches = creatives.filter(person => {
       const fields = [person.category, ...person.extra];
       const searchable = [person.name, person.title, person.service, ...fields.map(categoryName)].join(" ").toLowerCase();
-      return (select.value === "" || fields.includes(Number(select.value))) && searchable.includes(query);
+      return (field === "" || fields.includes(Number(field))) && searchable.includes(query);
     });
-    results.innerHTML = matches.length
-      ? '<div class="card-grid">' + matches.map(person => creativeCard(person, type)).join("") + '</div>'
-      : '<div class="empty"><h2>아직 예시 결과가 없어요</h2><p>검색어를 바꾸거나 전체 분야를 선택해보세요.</p></div>';
-    if (isPortfolio) {
-      view.querySelector("#portfolio-count").textContent = "예시 작업 " + matches.length + "개";
-      view.querySelectorAll("[data-field]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.field === select.value)));
-    }
-  }
-  search.addEventListener("input", filter);
-  select.addEventListener("change", filter);
-  view.querySelectorAll("[data-field]").forEach(button => button.addEventListener("click", () => {
-    select.value = button.dataset.field;
-    filter();
-  }));
-  filter();
+    results.innerHTML = matches.length ? matches.map(person => browseCard({
+      media: art(person), bookmark: isPortfolio ? portfolioSaveButton(person) : "",
+      category: categoryName(person.category), title: isPortfolio ? person.title : person.service,
+      meta: isPortfolio ? person.name : designerPrice(person) + " · " + person.duration,
+      href: (isPortfolio ? "#work/" : "#service/") + person.id,
+      linkLabel: isPortfolio ? "작업사례 보기" : "서비스 상세 보기",
+      linkName: (isPortfolio ? person.title + " 작업사례 보기" : person.service + " 서비스 상세 보기")
+    })).join("") : '<div class="empty"><h2>검색 조건에 맞는 결과가 없어요</h2><p>검색어를 바꾸거나 전체 분야를 선택해보세요.</p></div>';
+  });
 }
 
 function creativeDetail(type, id) {
@@ -912,31 +929,26 @@ function projectBudget(project) {
 
 function projectList(own) {
   const projects = own ? draftProjects : [...draftProjects, ...exampleProjects];
-  view.innerHTML = heading("PROJECTS",own ? "내 프로젝트" : "프로젝트 찾기",
+  view.innerHTML = '<div class="browse-page">' + heading("PROJECTS",own ? "내 프로젝트" : "프로젝트 찾기",
     own ? "이 탭에서 등록한 의뢰와 제안을 확인해요." : "모집 중인 디자인 프로젝트의 조건을 살펴보고 제안을 준비해요.") +
-    '<div class="actions">' + action("#request","프로젝트 의뢰") + action(own ? "#projects" : "#my-projects",own ? "프로젝트 찾기" : "내 프로젝트","outline") +
-    '</div><div class="filters project-filters"><label class="field">프로젝트 검색<input id="project-search" type="search" placeholder="제목 또는 작업 내용"></label>' +
-    '<label class="field">디자인 분야<select id="project-category">' + categoryOptions() + '</select></label></div>' +
-    '<div class="project-list" id="project-results" aria-live="polite"></div>';
-  const search = view.querySelector("#project-search");
-  const category = view.querySelector("#project-category");
+    browseSearch("제목 또는 작업 내용으로 검색해보세요") +
+    '<div class="browse-grid" id="project-results" aria-live="polite"></div><div class="actions browse-project-actions">' +
+    action("#request","프로젝트 의뢰") + action(own ? "#projects" : "#my-projects",own ? "프로젝트 찾기" : "내 프로젝트","outline") +
+    '</div></div>';
   const results = view.querySelector("#project-results");
-  function filter() {
-    const query = search.value.trim().toLowerCase();
+  bindBrowseSearch((query, field) => {
     const matches = projects.filter(project =>
-      (category.value === "" || Number(category.value) === project.category) &&
+      (field === "" || Number(field) === project.category) &&
       (project.title + " " + project.description).toLowerCase().includes(query));
-    results.innerHTML = matches.length ? matches.map(project =>
-      '<article class="panel project-row"><div><span class="tag">' + (project.selected !== undefined ? "디자이너 선정" : "모집 중") +
-      ' · ' + categoryName(project.category) + '</span><h2>' + escapeHtml(project.title) + '</h2><p>' +
-      projectBudget(project) + (project.date ? ' · 희망 납품일 ' + escapeHtml(project.date) : ' · 예시 의뢰') +
-      '</p></div>' + action("#project/" + escapeHtml(project.id),"상세 보기","outline") + '</article>').join("") :
+    results.innerHTML = matches.length ? matches.map(project => browseCard({
+      category: (project.selected !== undefined ? "디자이너 선정" : "모집 중") + " · " + categoryName(project.category),
+      title: project.title, description: project.description,
+      meta: projectBudget(project) + (project.date ? " · 희망 납품일 " + project.date : " · 예시 의뢰"),
+      href: "#project/" + escapeHtml(project.id), linkLabel: "상세 보기", linkName: project.title + " 상세 보기"
+    })).join("") :
       '<section class="empty"><h2>' + (projects.length ? '조건에 맞는 프로젝트가 없어요' : '등록한 프로젝트가 없어요') +
       '</h2><p>' + (projects.length ? '검색어나 분야를 바꿔보세요.' : '프로젝트 의뢰 양식에서 예시 의뢰를 만들어보세요.') + '</p></section>';
-  }
-  search.addEventListener("input", filter);
-  category.addEventListener("change", filter);
-  filter();
+  });
 }
 
 function projectDetail(id) {
