@@ -255,7 +255,7 @@ const demoMessages = new Map();
 const demoOrders = new Set();
 const savedWorkKey = "itdi-saved-portfolio";
 let savedWorks = readSavedWorks();
-const bookmarkIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>';
+const bookmarkIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>';
 const savedDesignerKey = "itdi-saved-designers";
 let savedDesigners = readSavedDesigners();
 
@@ -294,7 +294,7 @@ function renderSavedDesigners() {
     '" aria-label="' + escapeHtml(person.name) + ' 프로필 보기">' + art(person) + '</a>' + designerSaveButton(person) + '</div>' +
     '<p>' + escapeHtml(categoryName(person.category)) + '</p><h3><a href="#designer/' + person.id + '">' + escapeHtml(person.name) +
     '</a></h3><strong>' + designerPrice(person) + '</strong></article>').join("") + '</div>' :
-    '<p class="saved-designer-empty">디자이너 카드의 북마크 버튼을 누르면 여기에 표시돼요.</p>';
+    '<p class="saved-designer-empty">디자이너 카드의 하트 버튼을 누르면 여기에 표시돼요.</p>';
 }
 
 document.querySelector("#main").addEventListener("click", event => {
@@ -356,7 +356,7 @@ function renderSavedPortfolio() {
     '" aria-label="' + escapeHtml(person.title) + ' 작업사례 보기">' + art(person) + '</a>' + portfolioSaveButton(person) + '</div>' +
     '<p>' + escapeHtml(categoryName(person.category)) + '</p><h3><a href="#work/' + person.id + '">' +
     escapeHtml(person.title) + '</a></h3><p>' + escapeHtml(person.name) + '</p></article>').join("") + '</div>' :
-    '<p class="saved-designer-empty">포트폴리오 카드의 북마크 버튼을 누르면 여기에 표시돼요.</p>';
+    '<p class="saved-designer-empty">포트폴리오 카드의 하트 버튼을 누르면 여기에 표시돼요.</p>';
 }
 
 function updateSaveButtons() {
