@@ -13,11 +13,13 @@
 
 .itdi-auth-logo {
   display: block;
-  width: fit-content;
+  width: 45px;
+  aspect-ratio: 818 / 602;
+  overflow: hidden;
   margin: 0 auto 18px;
 }
 
-.itdi-auth-logo img { display: block; width: 102px; height: 33px; }
+.itdi-auth-logo img { display: block; width: 227.6283619%; max-width: none; height: auto; }
 .itdi-auth h1 { margin: 0 0 23px; text-align: center; font-size: 28px; letter-spacing: -.04em; }
 
 .itdi-auth-memberships {
