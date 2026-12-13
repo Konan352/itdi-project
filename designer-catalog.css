@@ -2,7 +2,7 @@
 #itdi-designers{--soft:var(--muted);--wash:var(--brand-surface);--green:var(--brand-mint);--on-green:var(--brand-on-primary)}
 #itdi-designers *{box-sizing:border-box}
 #itdi-designers [hidden]{display:none!important}
-#itdi-designers a{color:var(--green);text-decoration:none}
+#itdi-designers a{text-decoration:none}
 #itdi-designers button,#itdi-designers input{font:inherit;color:inherit}
 #itdi-designers button{cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:34px}
 #itdi-designers button:hover{border-color:var(--green)}
@@ -53,8 +53,8 @@
 #itdi-designers .history-item:hover,#itdi-designers .history-item:focus-visible{background:var(--wash)}
 #itdi-designers .history-item span{color:var(--soft)}
 
-#itdi-designers :is(.fast,.categories,.regions,.collaboration){gap:8px}
-#itdi-designers :is(.fast,.categories,.regions,.collaboration) button,#itdi-designers .designer-filter-actions button[type=submit]{min-height:40px;padding:8px 15px;border-radius:999px;border-color:color-mix(in srgb,var(--green) 28%,var(--line));font-weight:650;transition:background-color .15s,border-color .15s,color .15s}
+#itdi-designers :is(.fast,.categories,.regions,.collaboration){gap:9px}
+#itdi-designers :is(.fast,.categories,.regions,.collaboration) button,#itdi-designers .designer-filter-actions button[type=submit]{min-height:40px;padding:8px 15px;border-radius:999px;border-color:var(--line);font-size:14px;font-weight:600;line-height:1.6;transition:background-color .15s,border-color .15s,color .15s}
 #itdi-designers :is(.fast,.categories,.regions,.collaboration) button[aria-pressed=false]:hover{background:color-mix(in srgb,var(--green) 10%,var(--paper));border-color:var(--green)}
 #itdi-designers :is(.fast,.categories,.regions,.collaboration) button[aria-pressed=true],#itdi-designers .designer-filter-actions button[type=submit]{background:var(--green);color:#fff;border-color:var(--green)}
 @media(pointer:coarse){#itdi-designers :is(.fast,.categories,.regions,.collaboration) button,#itdi-designers .designer-filter-actions button[type=submit]{min-height:44px}}
@@ -77,7 +77,7 @@
 
 .browse-page .page-head p:not(.eyebrow) {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
   margin: 0;
 }
 
@@ -86,10 +86,10 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 50px;
+  min-height: 54px;
   padding: 5px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
+  border: 1px solid #cad9d1;
+  border-radius: 12px;
   background: var(--white);
 }
 
@@ -97,18 +97,20 @@
 #itdi-designers .designer-search input {
   flex: 1;
   min-width: 0;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 0;
+  color: var(--ink);
   font: inherit;
+  font-size: 16px;
   background: transparent;
 }
 
 .browse-search-row .browse-select {
   width: clamp(96px, 20vw, 190px);
-  min-height: 36px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 1px solid #cad9d1;
+  border-radius: 12px;
   color: var(--ink);
   font: inherit;
   background: var(--white);
@@ -117,19 +119,21 @@
 .browse-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 9px;
   margin-top: 8px;
 }
 
 .browse-chips button {
   min-height: 40px;
   padding: 8px 15px;
-  border: 1px solid color-mix(in srgb, var(--brand-mint) 28%, var(--line));
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--white);
   color: var(--ink);
   font: inherit;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
   cursor: pointer;
 }
 
@@ -158,13 +162,13 @@
 .browse-media > a { display: block; }
 .browse-media .work-art { aspect-ratio: 4 / 3; border-radius: 0; }
 .browse-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; }
-.browse-card .browse-card-body h2 { margin: 0; color: var(--ink); font-size: 16px; line-height: 1.4; overflow-wrap: anywhere; }
+.browse-card .browse-card-body h2 { margin: 0; color: var(--ink); font-size: 20px; line-height: 1.45; overflow-wrap: anywhere; }
 .browse-card .browse-card-body h2 a { color: inherit; }
 .browse-card-body p { margin: 0; overflow-wrap: anywhere; }
-.browse-card-body .browse-category { color: var(--brand-text); font-size: 12px; font-weight: 700; }
-.browse-card-body .browse-description { color: var(--muted); font-size: 13px; }
-.browse-card-body .browse-meta { color: var(--ink); font-size: 13px; font-weight: 650; }
-.browse-card-body .browse-card-link { margin-top: auto; padding-top: 6px; color: var(--brand-text); font-size: 13px; font-weight: 750; }
+.browse-card-body .browse-category { color: var(--muted); font-size: 13px; font-weight: 650; }
+.browse-card-body .browse-description { color: var(--muted); font-size: 16px; line-height: 1.75; }
+.browse-card-body .browse-meta { color: var(--muted); font-size: 16px; line-height: 1.75; }
+.browse-card-body .browse-card-link { margin-top: auto; padding-top: 9px; color: var(--ink); font-size: 14px; font-weight: 600; }
 .browse-card-body a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .browse-project-actions { margin-top: 20px; }
 #itdi-designers .designer-featured { margin: 0 0 24px; padding: 18px; border-radius: 10px; background: var(--brand-surface); }
@@ -173,3 +177,5 @@
 @media (max-width: 700px) { .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 400px) { .browse-grid { grid-template-columns: 1fr; } }
 @media (pointer: coarse) { .browse-chips button { min-height: 44px; } }
+
+#itdi-designers .designer-search button { color: var(--ink); font-size: 14px; font-weight: 600; }
