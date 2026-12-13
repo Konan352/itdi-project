@@ -62,7 +62,7 @@
 #itdi-designers fieldset:has(> .categories),#itdi-designers #itdi-filters .categories{border-top:0}
 
 .browse-page .page-head {
-  margin-bottom: 26px;
+  margin-bottom: 28px;
 }
 
 .browse-page .page-head .home-back {
@@ -139,7 +139,7 @@
 .browse-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 36px 26px;
   margin-top: 18px;
 }
 
@@ -170,6 +170,6 @@
 #itdi-designers .designer-featured { margin: 0 0 24px; padding: 18px; border-radius: 10px; background: var(--brand-surface); }
 
 @media (max-width: 960px) { .browse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 700px) { .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
 @media (max-width: 400px) { .browse-grid { grid-template-columns: 1fr; } }
 @media (pointer: coarse) { .browse-chips button { min-height: 44px; } }
