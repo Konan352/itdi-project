@@ -7,7 +7,7 @@
 #itdi-designers button{cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 11px;min-height:34px}
 #itdi-designers button:hover{border-color:var(--green)}
 #itdi-designers button[aria-pressed=true],#itdi-designers button.primary{background:var(--green);color:var(--on-green);border-color:var(--green)}
-#itdi-designers h2{font-size:16px;margin:0 0 12px}
+#itdi-designers :is(.filter-heading,.designer-featured,dialog) h2{font-size:16px;margin:0 0 12px}
 #itdi-designers .shelf{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,1.5vw,15px)}
 #itdi-designers .person{border:0;background:transparent;padding:0;min-width:0;text-align:center}
 #itdi-designers .person span{display:grid;place-items:center;aspect-ratio:1;border:1px solid var(--line);border-radius:7px;background:var(--wash);color:var(--green);font:600 clamp(17px,3vw,30px) Georgia,serif}
