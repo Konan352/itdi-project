@@ -162,13 +162,13 @@
 .browse-media > a { display: block; }
 .browse-media .work-art { aspect-ratio: 4 / 3; border-radius: 0; }
 .browse-card-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; }
-.browse-card .browse-card-body h2 { margin: 0; color: var(--ink); font-size: 20px; line-height: 1.45; overflow-wrap: anywhere; }
+.browse-card .browse-card-body h2 { margin: 0; color: var(--ink); font-size: 17px; font-weight: 650; line-height: 1.45; overflow-wrap: anywhere; }
 .browse-card .browse-card-body h2 a { color: inherit; }
 .browse-card-body p { margin: 0; overflow-wrap: anywhere; }
-.browse-card-body .browse-category { color: var(--muted); font-size: 13px; font-weight: 650; }
-.browse-card-body .browse-description { color: var(--muted); font-size: 16px; line-height: 1.75; }
-.browse-card-body .browse-meta { color: var(--muted); font-size: 16px; line-height: 1.75; }
-.browse-card-body .browse-card-link { margin-top: auto; padding-top: 9px; color: var(--ink); font-size: 14px; font-weight: 600; }
+.browse-card-body .browse-category { color: var(--muted); font-size: 12px; font-weight: 550; }
+.browse-card-body .browse-description { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.browse-card-body .browse-meta { color: var(--muted); font-size: 14px; line-height: 1.65; }
+.browse-card-body .browse-card-link { margin-top: auto; padding-top: 9px; color: var(--ink); font-size: 13px; font-weight: 600; }
 .browse-card-body a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .browse-project-actions { margin-top: 20px; }
 #itdi-designers .designer-featured { margin: 0 0 24px; padding: 18px; border-radius: 10px; background: var(--brand-surface); }
