@@ -81,3 +81,4 @@
 #itdi-designers :is(.fast,.categories,.regions,.collaboration) button[aria-pressed=true],#itdi-designers .designer-filter-actions button[type=submit]{background:var(--green);color:#fff;border-color:var(--green)}
 @media(pointer:coarse){#itdi-designers :is(.fast,.categories,.regions,.collaboration) button,#itdi-designers .designer-filter-actions button[type=submit]{min-height:44px}}
 @media(prefers-reduced-motion:reduce){#itdi-designers :is(.fast,.categories,.regions,.collaboration) button,#itdi-designers .designer-filter-actions button[type=submit]{transition:none}}
+#itdi-designers fieldset:has(> .categories),#itdi-designers #itdi-filters .categories{border-top:0}
