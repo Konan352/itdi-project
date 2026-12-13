@@ -707,8 +707,8 @@ h1, h2, h3 { line-height: 1.28; letter-spacing: -.038em; }
 /* ITDI marketplace: shared presentation layer; existing interactions stay in app.js. */
 :root {
   --paper: #fff;
-  --ink: #202c35;
-  --muted: #63716e;
+  --ink: #24323b;
+  --muted: #73817f;
   --outline: #dce5e1;
   --line: #e4ebe7;
   --radius: 20px;
@@ -1515,3 +1515,7 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 #itdi-designers .save-work[aria-pressed=true] { background: transparent; color: var(--brand-accent); }
 
 #main:has(> #sub-view:not([hidden]) > .itdi-auth) { background: #f4f5f5; }
+
+.site-header { background:#fff; border-bottom:1px solid #e1f0eb; }
+.main-nav a, .account-nav a { font-size:13px; }
+.button.compact { padding:12px 22px; }
