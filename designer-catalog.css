@@ -167,7 +167,7 @@
 .browse-card-body .browse-card-link { margin-top: auto; padding-top: 6px; color: var(--brand-text); font-size: 13px; font-weight: 750; }
 .browse-card-body a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .browse-project-actions { margin-top: 20px; }
-#itdi-designers .designer-featured { margin-top: 30px; padding: 18px; border-radius: 10px; background: var(--brand-surface); }
+#itdi-designers .designer-featured { margin: 0 0 24px; padding: 18px; border-radius: 10px; background: var(--brand-surface); }
 
 @media (max-width: 960px) { .browse-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .browse-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
