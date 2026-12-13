@@ -84,6 +84,10 @@ function myPage(role) {
     '<section aria-labelledby="saved-designers-title"><div class="account-section-head"><h2 id="saved-designers-title">스크랩한 디자이너</h2>' +
     '<a href="#designers">디자이너 찾기 ↗</a></div><div id="saved-designer-list" aria-live="polite"></div></section>');
   renderSavedDesigners();
+  view.querySelector(".account-body").insertAdjacentHTML("beforeend",
+    '<section aria-labelledby="saved-portfolio-title"><div class="account-section-head"><h2 id="saved-portfolio-title">스크랩한 포트폴리오</h2>' +
+    '<a href="#portfolio">포트폴리오 찾기 ↗</a></div><div id="saved-portfolio-list" aria-live="polite"></div></section>');
+  renderSavedPortfolio();
 }
 function managePage(key,role) {
   role=safeRole(role);
@@ -251,6 +255,7 @@ const demoMessages = new Map();
 const demoOrders = new Set();
 const savedWorkKey = "itdi-saved-portfolio";
 let savedWorks = readSavedWorks();
+const bookmarkIcon = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4Z"/></svg>';
 const savedDesignerKey = "itdi-saved-designers";
 let savedDesigners = readSavedDesigners();
 
@@ -271,9 +276,9 @@ function updateDesignerSaveButton(button, person) {
 
 function designerSaveButton(person) {
   const saved = savedDesigners.has(person.id);
-  return '<button class="save-work save-designer" type="button" data-save-designer="' + person.id +
+  return '<button class="save-work" type="button" data-save-designer="' + person.id +
     '" aria-pressed="' + saved + '" aria-label="' + escapeHtml(person.name) + (saved ? ' 스크랩 취소' : ' 스크랩') +
-    '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4Z"/></svg></button>';
+    '">' + bookmarkIcon + '</button>';
 }
 
 function designerPrice(person) {
@@ -335,13 +340,32 @@ function readSavedWorks() {
   }
 }
 
+function portfolioSaveButton(person) {
+  const saved = savedWorks.has(person.id);
+  return '<button class="save-work" type="button" data-save-work="' + person.id + '" aria-pressed="' + saved +
+    '" aria-label="' + escapeHtml(person.title) + (saved ? ' 스크랩 취소' : ' 스크랩') +
+    '" title="' + (saved ? '스크랩 취소' : '작업 스크랩') + '">' + bookmarkIcon + '</button>';
+}
+
+function renderSavedPortfolio() {
+  const list = view.querySelector("#saved-portfolio-list");
+  if (!list) return;
+  const people = [...savedWorks].reverse().map(id => creatives.find(person => person.id === id));
+  list.innerHTML = people.length ? '<div class="saved-designer-grid">' + people.map(person =>
+    '<article class="saved-designer-card"><div class="portfolio-cover"><a class="saved-designer-art" href="#work/' + person.id +
+    '" aria-label="' + escapeHtml(person.title) + ' 작업사례 보기">' + art(person) + '</a>' + portfolioSaveButton(person) + '</div>' +
+    '<p>' + escapeHtml(categoryName(person.category)) + '</p><h3><a href="#work/' + person.id + '">' +
+    escapeHtml(person.title) + '</a></h3><p>' + escapeHtml(person.name) + '</p></article>').join("") + '</div>' :
+    '<p class="saved-designer-empty">포트폴리오 카드의 북마크 버튼을 누르면 여기에 표시돼요.</p>';
+}
+
 function updateSaveButtons() {
   document.querySelectorAll("[data-save-work]").forEach(button => {
     const person = creatives.find(item => item.id === button.dataset.saveWork);
     const saved = savedWorks.has(person.id);
     button.setAttribute("aria-pressed", String(saved));
-    button.setAttribute("aria-label", person.title + (saved ? " 저장 취소" : " 저장"));
-    button.title = saved ? "저장 취소" : "작업 저장";
+    button.setAttribute("aria-label", person.title + (saved ? " 스크랩 취소" : " 스크랩"));
+    button.title = saved ? "스크랩 취소" : "작업 스크랩";
   });
 }
 
@@ -350,6 +374,8 @@ document.querySelector("#main").addEventListener("click", event => {
   if (!button) return;
   const id = button.dataset.saveWork;
   if (!creatives.some(person => person.id === id)) return;
+  const list = view.querySelector("#saved-portfolio-list");
+  const position = list ? [...list.querySelectorAll("[data-save-work]")].indexOf(button) : -1;
   savedWorks = readSavedWorks();
   const saved = !savedWorks.has(id);
   if (saved) savedWorks.add(id);
@@ -361,6 +387,11 @@ document.querySelector("#main").addEventListener("click", event => {
     message = "브라우저 저장 공간을 사용할 수 없어 이번 화면에서만 표시돼요.";
   }
   updateSaveButtons();
+  renderSavedPortfolio();
+  if (position >= 0) {
+    const remaining = list.querySelectorAll("[data-save-work]");
+    (remaining[Math.min(position, remaining.length - 1)] ?? list.parentElement.querySelector("a")).focus();
+  }
   announce(message);
 });
 
@@ -368,6 +399,7 @@ window.addEventListener("storage", event => {
   if (event.key === savedWorkKey || event.key === null) {
     savedWorks = readSavedWorks();
     updateSaveButtons();
+    renderSavedPortfolio();
   }
 });
 
@@ -425,9 +457,7 @@ function creativeCard(person, type) {
   if (type === "portfolio") {
     return '<article class="card portfolio-work"><div class="portfolio-cover"><a class="portfolio-image-link" href="#work/' + person.id +
       '" aria-label="' + person.title + ' 작업사례 보기">' + art(person) + '</a>' +
-      '<button class="save-work" type="button" data-save-work="' + person.id + '" aria-pressed="' + savedWorks.has(person.id) +
-      '" aria-label="' + person.title + (savedWorks.has(person.id) ? ' 저장 취소' : ' 저장') + '" title="' + (savedWorks.has(person.id) ? '저장 취소' : '작업 저장') + '">' +
-      '<svg viewBox="0 0 24 24" width="25" height="25" aria-hidden="true"><path d="M6 3.5h12a1 1 0 0 1 1 1v16l-7-4.5L5 20.5v-16a1 1 0 0 1 1-1Z"/></svg></button></div><div class="card-body">' +
+      portfolioSaveButton(person) + '</div><div class="card-body">' +
       '<span class="tag">' + categoryName(person.category) + '</span><h3><a href="#work/' + person.id + '">' +
       person.title + '</a></h3><p class="portfolio-author"><span class="portfolio-avatar avatar-' + person.art + '" aria-hidden="true">' +
       '<span class="avatar-letter">' + person.name.slice(0,1) + '</span><span class="avatar-smile"></span>' +
