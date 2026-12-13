@@ -1512,5 +1512,13 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 .saved-designer-card h3 { margin: 0 0 4px; font-size: 15px; }
 .saved-designer-card strong { font-size: 14px; }
 .saved-designer-empty { color: var(--muted); }
-#itdi-designers .save-designer, .saved-designer-card .save-designer { padding: 0; border: 0; border-radius: 50%; color: #fff; background: #18302787; }
-#itdi-designers .save-designer[aria-pressed=true], .saved-designer-card .save-designer[aria-pressed=true] { background: var(--brand-accent); color: var(--brand-on-primary); }
+#itdi-designers .save-designer, .saved-designer-card .save-designer {
+  top: 2px;
+  right: 2px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  color: var(--brand-accent);
+  background: transparent;
+}
+.save-designer[aria-pressed=true] svg { fill: #fff; }
