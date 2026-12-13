@@ -1,45 +1,12 @@
 /* ===== category-icons.js ===== */
 "use strict";
 
-// Original rounded line icons for ITDI. Shared 48-unit canvas and 2.6-unit stroke.
-const categoryIcons = [
-  // Logo and branding: fountain pen nib.
-  '<path d="M22 9q2-3 4 0l11 14q2 2 0 4L26 39q-2 2-4 0L11 27q-2-2 0-4Z" fill="#E7F4EE"/><circle cx="24" cy="24" r="4" fill="#fff"/><path d="M24 28v11"/>',
-  // Editorial: open book.
-  '<path d="M24 12Q16 7 9 9q-2 0-2 3v23q0 2 2 2 8-2 15 3 7-5 15-3 2 0 2-2V12q0-3-2-3-7-2-15 3Z"/><path d="M24 12v28M12 17h6m-6 7h6m-6 7h6"/><rect x="30" y="16" width="6" height="9" rx="2" fill="#E7F4EE"/><path d="M30 31h6"/>',
-  // E-commerce: shopping bag.
-  '<path d="M13 18h22q2 0 2 2l3 16a5 5 0 0 1-5 6H13a5 5 0 0 1-5-6l3-16q0-2 2-2Z"/><path d="M17 18v-5a7 7 0 0 1 14 0v5"/><path d="m18 30 4 4 8-8"/>',
-  // Web and UI: rounded browser.
-  '<rect x="6" y="9" width="36" height="29" rx="7"/><path d="M7 18h34"/><path d="M13 13.5h.01m5 0h.01" stroke-width="3"/><rect x="12" y="24" width="10" height="8" rx="2" fill="#E7F4EE"/><path d="M28 25h7m-7 6h5"/>',
-  // Advertising: megaphone.
-  '<path d="m18 28 3 9q1 2 3 2h2q2 0 1-2l-3-9"/><path d="M14 18h7L33 11q3-2 3 1v21q0 3-3 1l-12-7h-7Z" fill="#E7F4EE"/><rect x="7" y="18" width="7" height="9" rx="3" fill="#fff"/><path d="M41 13l2-2m-2 12h3m-3 10 2 2"/>',
-  // Packaging: three faces of a box.
-  '<path d="M22 8q2-1 4 0l12 6q2 1 2 3v15q0 2-2 3l-12 7q-2 1-4 0l-12-7q-2-1-2-3V17q0-2 2-3Z"/><path d="m9 16 15 8 15-8M24 24v18m-8-31 16 9v9"/>',
-  // Illustration: soft character face.
-  '<path d="M12 17Q7 4 13 5q6 0 7 10m8 0q1-10 7-10 6-1 1 12" fill="#E7F4EE"/><rect x="8" y="14" width="32" height="27" rx="13" fill="#fff"/><path d="M18 25h.01m12 0h.01" stroke-width="4"/><path d="M18 32q6 7 12 0"/>',
-  // 3D: a sphere with curved meridians.
-  '<circle cx="24" cy="24" r="17"/><ellipse cx="24" cy="24" rx="8" ry="17" fill="#E7F4EE"/><path d="M8 20q16 9 32 0M8 28q16 9 32 0"/>',
-  // Industrial: product silhouette and dial.
-  '<rect x="13" y="6" width="22" height="36" rx="10"/><rect x="18" y="12" width="12" height="9" rx="3" fill="#E7F4EE"/><circle cx="24" cy="31" r="5"/><path d="M24 28v3l2 1"/>',
-  // Interiors: house.
-  '<path d="m10 20 10-11q4-4 8 0l10 11q2 2 2 4v12q0 5-5 5H13q-5 0-5-5V24q0-2 2-4Z"/><path d="M20 41V29a4 4 0 0 1 8 0v12" fill="#E7F4EE"/>',
-  // Signage: rounded sign and stand.
-  '<rect x="6" y="9" width="36" height="24" rx="7"/><path d="M14 17h20m-20 8h12M24 34v8m-9 0h18"/>',
-  // Fashion: shirt.
-  '<path d="M18 10q6 6 12 0 1-1 3 0l7 5q2 1 1 3l-4 6q-1 2-3 1v13q0 3-3 3H17q-3 0-3-3V25q-2 1-3-1l-4-6q-1-2 1-3l7-5q2-1 3 0Z"/><path d="M25 25h5v4q0 3-2.5 3T25 29Z" fill="#E7F4EE"/>',
-  // Motion: clapperboard.
-  '<rect x="7" y="9" width="34" height="31" rx="7"/><path d="M8 19h32M15 10l5 8m6-8 5 8"/><path d="M20 27q0-2 2-1l7 3q2 1 0 2l-7 3q-2 1-2-1Z" fill="#E7F4EE"/>',
-  // Presentations: chart on a slide.
-  '<rect x="7" y="8" width="34" height="25" rx="5"/><path d="M24 34v7m-8 0 8-7 8 7"/><path d="M15 26v-6m9 6V15m9 11V12"/>',
-  // Specialist: brush.
-  '<path d="m19 25 15-16a4 4 0 0 1 6 6L24 30Z" fill="#E7F4EE"/><path d="m28 16 6 6"/><path d="M20 25q-8-2-10 7-.6 4-2 6-1 2 1 2 12 2 15-8 1-4-4-7Z" fill="#fff"/>',
-  // All categories.
-  '<rect x="8" y="8" width="12" height="12" rx="4"/><rect x="28" y="8" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="8" y="28" width="12" height="12" rx="4" fill="#E7F4EE"/><rect x="28" y="28" width="12" height="12" rx="4"/>'
-];
-
+// Shared filenames for supplied default/hover artwork, indexed by stable category ID.
+const categoryAssetNames = ['branding','print','detail','web','social','package','character','3d','industrial','interior','signage','fashion','motion','presentation','specialist','all'];
 function categoryIllustration(index) {
-  return '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
-    '<g fill="none" stroke="#BBB0EA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + categoryIcons[index].replaceAll('#E7F4EE', '#F1EEFA') + '</g></svg>';
+  const name=categoryAssetNames[index];
+  const base='<img class="category-base-image" src="assets/category-default/'+name+'.png" alt="" aria-hidden="true" width="500" height="500" decoding="async">';
+  return base+'<img class="category-hover-image" src="assets/category-hover/'+name+'.png" alt="" aria-hidden="true" width="80" height="80" decoding="async">';
 }
 
 /* ===== account-ui.js ===== */
@@ -178,13 +145,130 @@ function homeIllustration(name) {
 }
 document.querySelectorAll("[data-home-art]").forEach(element=>{element.innerHTML=homeIllustration(element.dataset.homeArt);});
 
-function renderDesignerSpotlight(index,focusTab=false) {
+let spotlightIndex = 0;
+let spotlightBusy = false;
+let spotlightQueued = 0;
+let spotlightResizeObserver;
+
+function moveDesignerSpotlight(step, focus = false) {
+  if (!step) return;
+  if (spotlightBusy) { spotlightQueued += step; return; }
+  const index = ((spotlightIndex + step) % creatives.length + creatives.length) % creatives.length;
+  renderDesignerSpotlight(index, focus, step);
+}
+
+function renderDesignerSpotlight(index,focusTab=false,direction=0) {
   const person=creatives[index];
   const target=document.querySelector("#featured-grid");
-  let side = 0;
-  target.innerHTML='<div class="designer-picks" aria-label="디자이너 선택">'+creatives.map((item,i)=>'<button type="button" style="grid-column:'+(index===i?2:(side++===0?1:3))+';grid-row:1" data-designer-pick="'+i+'" aria-pressed="'+(index===i)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>').join("")+'</div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><p>'+person.intro+'</p><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p class="spotlight-demo">화면 검토용 예시 디자이너</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
-  target.querySelectorAll("[data-designer-pick]").forEach(button=>button.addEventListener("click",()=>renderDesignerSpotlight(Number(button.dataset.designerPick),true)));
-  if(focusTab)target.querySelector('[data-designer-pick="'+index+'"]').focus({preventScroll:true});
+  const previous=new Map([...target.querySelectorAll('[data-pick-offset]')].map(button=>[Number(button.dataset.pickOffset),{
+    transform:getComputedStyle(button).transform,
+    scale:getComputedStyle(button.querySelector('.designer-pick-avatar')).transform,
+    opacity:getComputedStyle(button).opacity
+  }]));
+  spotlightResizeObserver?.disconnect();
+  spotlightIndex=index;
+  const picks=[-3,-2,-1,0,1,2,3].map(offset=>({offset,i:((index+offset)%creatives.length+creatives.length)%creatives.length}));
+  const chevron='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
+  target.innerHTML='<div class="designer-carousel" role="region" aria-roledescription="캐러셀" aria-label="주목할 디자이너"><div class="designer-picks designer-carousel-viewport" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true"></span><span>'+item.name+'</span></button>';}).join("")+'</div><button type="button" class="designer-carousel-arrow previous" aria-label="이전 디자이너">'+chevron+'</button><button type="button" class="designer-carousel-arrow next" aria-label="다음 디자이너">'+chevron+'</button></div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p>'+escapeHtml(person.intro).replace('로고부터','<br>로고부터')+'</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
+  const carousel=target.querySelector('.designer-carousel');
+  const viewport=target.querySelector('.designer-carousel-viewport');
+  const buttons=[...viewport.querySelectorAll('[data-pick-offset]')];
+  let stepWidth=1;
+  function layout() {
+    const visible=matchMedia('(max-width:790px)').matches ? 3 : 5;
+    const limit=(visible-1)/2;
+    const size=buttons[0].offsetWidth;
+    const scale=Number(getComputedStyle(carousel).getPropertyValue('--spotlight-side-scale')) || .64;
+    const side=size*scale;
+    const outerDistance=Math.max(1,(viewport.clientWidth-side-20)/2);
+    stepWidth=visible===5 ? outerDistance/2 : outerDistance;
+    const sideY=Number.parseFloat(getComputedStyle(carousel).getPropertyValue('--spotlight-side-y')) || 0;
+    buttons.forEach(button=>{
+      const offset=Number(button.dataset.pickOffset),shown=Math.abs(offset)<=limit;
+      const distance=visible===5 && Math.abs(offset)===1 ? Math.sign(offset)*outerDistance*(340/610) : offset*stepWidth;
+      button.style.transform='translate3d('+distance+'px,'+(offset===0?0:sideY)+'px,0)';
+      button.style.opacity=shown?'1':'0';
+      button.style.pointerEvents=shown?'auto':'none';
+      button.tabIndex=shown?0:-1;
+      button.setAttribute('aria-hidden',String(!shown));
+      button.querySelector('.designer-pick-avatar').style.transform='scale('+(offset===0?1:scale)+')';
+    });
+  }
+  layout();
+  viewport.querySelectorAll('img').forEach(img=>{img.draggable=false;});
+  spotlightResizeObserver=new ResizeObserver(()=>{if(!spotlightBusy)layout();});
+  spotlightResizeObserver.observe(viewport);
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const animations=[];
+  if(direction && !reduced) {
+    spotlightBusy=true;
+    buttons.forEach(button=>{
+      const offset=Number(button.dataset.pickOffset),old=previous.get(offset+direction);
+      const avatar=button.querySelector('.designer-pick-avatar');
+      const options={duration:440,easing:'cubic-bezier(.22,.75,.25,1)'};
+      animations.push(button.animate([
+        {transform:old?.transform || 'translate3d('+((offset+direction)*stepWidth)+'px,0,0)',opacity:old?.opacity || '0'},
+        {transform:button.style.transform,opacity:button.style.opacity}
+      ],options));
+      animations.push(avatar.animate([
+        {transform:old?.scale || 'scale(.64)'},
+        {transform:avatar.style.transform}
+      ],options));
+    });
+  }
+  if(focusTab)target.querySelector('[data-pick-offset="0"]').focus({preventScroll:true});
+  function finish() {
+    spotlightBusy=false;
+    layout();
+    if(spotlightQueued) { const step=Math.sign(spotlightQueued);spotlightQueued-=step;moveDesignerSpotlight(step,focusTab); }
+  }
+  if(animations.length)Promise.all(animations.map(animation=>animation.finished.catch(()=>{}))).then(finish);
+  else finish();
+  let gesture=null,suppressClick=false;
+  viewport.addEventListener('pointerdown',event=>{
+    if(event.button!==0 || spotlightBusy)return;
+    gesture={x:event.clientX,y:event.clientY,id:event.pointerId,dragged:false};
+  });
+  viewport.addEventListener('pointermove',event=>{
+    if(!gesture || gesture.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;
+    if(!gesture.dragged && Math.abs(dx)>8 && Math.abs(dx)>Math.abs(dy)*1.2) {
+      gesture.dragged=true;viewport.setPointerCapture(event.pointerId);
+    }
+    if(!gesture.dragged)return;
+    event.preventDefault();
+    const shift=Math.max(-stepWidth,Math.min(stepWidth,dx));
+    buttons.forEach(button=>{
+      const offset=Number(button.dataset.pickOffset);
+      button.style.transform='translate3d('+(offset*stepWidth+shift)+'px,0,0)';
+      button.querySelector('.designer-pick-avatar').style.transform='scale('+(1-.36*Math.min(1,Math.abs(offset+shift/stepWidth)))+')';
+    });
+  });
+  viewport.addEventListener('pointerup',event=>{
+    if(!gesture || gesture.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dragged=gesture.dragged;gesture=null;
+    if(viewport.hasPointerCapture(event.pointerId))viewport.releasePointerCapture(event.pointerId);
+    if(dragged) {
+      suppressClick=true;setTimeout(()=>{suppressClick=false;},0);
+      if(Math.abs(dx)>=35)moveDesignerSpotlight(dx<0?1:-1);
+      else layout();
+    }
+  });
+  viewport.addEventListener('pointercancel',()=>{gesture=null;layout();});
+  viewport.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopImmediatePropagation();}},true);
+  buttons.forEach(button=>button.addEventListener('click',()=>moveDesignerSpotlight(Number(button.dataset.pickOffset),true)));
+  carousel.querySelector('.previous').addEventListener('click',()=>moveDesignerSpotlight(-1,true));
+  carousel.querySelector('.next').addEventListener('click',()=>moveDesignerSpotlight(1,true));
+  carousel.addEventListener('keydown',event=>{
+    if(event.key==='ArrowLeft'||event.key==='ArrowRight') { event.preventDefault();moveDesignerSpotlight(event.key==='ArrowRight'?1:-1,true); }
+  });
+  let wheelTime=0;
+  viewport.addEventListener('wheel',event=>{
+    if(event.ctrlKey || Math.abs(event.deltaX)<Math.max(12,Math.abs(event.deltaY)))return;
+    event.preventDefault();
+    if(Date.now()-wheelTime<450)return;
+    wheelTime=Date.now();moveDesignerSpotlight(event.deltaX>0?1:-1);
+  },{passive:false});
 }
 
 function spotlightAction(href, label, style = "primary") {
@@ -228,8 +312,8 @@ const creatives = [
 ];
 
 const exampleProjects = [
-  {id:"cafe", title:"동네 카페 로고와 메뉴판 제작", category:0, min:500000, max:900000, date:"", description:"오픈을 준비하는 작은 동네 카페예요. 따뜻하고 편안한 분위기의 로고와 인쇄용 메뉴판이 필요해요."},
-  {id:"market", title:"주말 마켓 포스터와 SNS 이미지", category:1, min:300000, max:500000, date:"", description:"주말 마켓을 알리는 포스터와 SNS 이미지가 필요해요. 행사 정보가 빠르게 읽히는 구성을 원해요."}
+  {id:"cafe", client:"라온커피", previewTitle:"새로운 카페의 첫인상", deliverables:["로고 디자인", "메뉴판 제작"], title:"동네 카페 로고와 메뉴판 제작", category:0, min:500000, max:900000, date:"", description:"오픈을 준비하는 작은 동네 카페예요. 따뜻하고 편안한 분위기의 로고와 인쇄용 메뉴판이 필요해요."},
+  {id:"market", client:"주말상점 운영팀", previewTitle:"주말을 채울 마켓 이야기", deliverables:["행사 포스터", "SNS 이미지"], title:"주말 마켓 포스터와 SNS 이미지", category:1, min:300000, max:500000, date:"", description:"주말 마켓을 알리는 포스터와 SNS 이미지가 필요해요. 행사 정보가 빠르게 읽히는 구성을 원해요."}
 ];
 
 const posters = {
@@ -1120,6 +1204,16 @@ function updateAiReturn() {
   aiReturn.hidden = home.hidden || hero.getBoundingClientRect().bottom > header.offsetHeight;
 }
 
+// Fit the eight home panels below the actual sticky header. The last panel
+// reserves room for the shared footer; subpages keep ordinary document scrolling.
+const screenFooter = document.querySelector('.site-footer');
+const screenChromeObserver = new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--screen-header-height', header.getBoundingClientRect().height + 'px');
+  document.documentElement.style.setProperty('--screen-footer-height', screenFooter.getBoundingClientRect().height + 'px');
+});
+screenChromeObserver.observe(header);
+screenChromeObserver.observe(screenFooter);
+
 function route(initial = false) {
   const [name, id, mode] = location.hash.slice(1).split("/");
   if (name === "main") {
@@ -1127,6 +1221,7 @@ function route(initial = false) {
     return;
   }
   const isHome = name === "" || name === "home";
+  document.documentElement.classList.toggle('home-paging', isHome);
   home.hidden = !isHome;
   view.hidden = isHome;
   if (isHome) {
@@ -1173,23 +1268,33 @@ function route(initial = false) {
   updateAiReturn();
 }
 
-document.querySelector("#category-grid").innerHTML = categories.map(([label], index) =>
+document.querySelector("#category-grid").innerHTML = [0,1,2,11,4,5,6,7,8,9,10,3,12,13,14].map(index => {
+  const [label] = categories[index]; return (
   '<a class="category" href="#services/' + index + '"><span class="cat-icon">' +
-  categoryIllustration(index) + '</span><span>' + label + '</span></a>').join("") +
+  categoryIllustration(index) + '</span><span>' + label + '</span></a>'); }).join("") +
   '<a class="category category-all" href="#services"><span class="cat-icon">' + categoryIllustration(15) + '</span><span>전체보기</span></a>';
 renderDesignerSpotlight(0);
 function renderHomePortfolio(field = "") {
   const matches = creatives.filter(person => field === "" || [person.category, ...person.extra].includes(Number(field)));
   document.querySelector("#home-portfolio-grid").innerHTML = matches.length
     ? '<div class="card-grid">' + matches.map(person => creativeCard(person,"portfolio")).join("") + '</div>'
-    : '<div class="empty"><h3>이 분야의 예시 작업은 준비 중이에요</h3><p>다른 분야의 작업을 둘러보세요.</p>' + action("#portfolio/" + field,"포트폴리오에서 보기","outline") + '</div>';
+    : '<div class="empty"><h3>이 분야의 작업은 준비 중이에요</h3><p>다른 분야의 작업을 둘러보세요.</p>' + action("#portfolio/" + field,"포트폴리오에서 보기","outline") + '</div>';
   document.querySelectorAll("[data-home-field]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.homeField === field)));
+}
+// Client brief previews show requested work, rather than finished design work.
+function projectBriefPreview(project) {
+  const isDraft = project.id.startsWith("draft-");
+  const deliverables = project.deliverables || [categoryName(project.category)];
+  return '<span class="project-brief-top"><span>PROJECT BRIEF</span><span class="project-brief-status">디자이너 모집</span></span>' +
+    '<strong class="project-brief-title">' + escapeHtml(project.previewTitle || project.title) + '</strong>' +
+    '<span class="project-brief-deliverables">' + deliverables.map(item => '<span>' + escapeHtml(item) + '</span>').join("") + '</span>' +
+    '<span class="project-brief-client">' + escapeHtml(isDraft ? "내 프로젝트" : project.client || "프로젝트 의뢰인") + '<span>의뢰 내용 보기 ↗</span></span>';
 }
 function renderHomeProjects() {
   const projects = [...draftProjects.filter(project => project.selected === undefined), ...exampleProjects].slice(0,3);
   document.querySelector("#home-project-grid").innerHTML = projects.map(project =>
-    '<article class="home-project-card"><a class="project-card-visual" href="#project/' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(project.title) + ' 상세 보기">' + homeIllustration(project.category === 0 ? "shop" : project.category === 5 ? "product" : "business") + '</a><div class="home-project-meta"><span class="tag">' + categoryName(project.category) +
-    '</span><span>' + (project.id.startsWith("draft-") ? "내 의뢰 · 모집 중" : "예시 의뢰") + '</span></div><h3><a href="#project/' + escapeHtml(project.id) + '">' +
+    '<article class="home-project-card"><a class="project-card-visual" href="#project/' + escapeHtml(project.id) + '" aria-label="' + escapeHtml(project.title) + ' 상세 보기">' + projectBriefPreview(project) + '</a><div class="home-project-meta"><span class="tag">' + categoryName(project.category) +
+    '</span><span>' + (project.id.startsWith("draft-") ? "내 의뢰 · 모집 중" : "샘플 프로젝트 · 모집 중") + '</span></div><h3><a href="#project/' + escapeHtml(project.id) + '">' +
     escapeHtml(project.title) + '</a></h3><p>' + escapeHtml(project.description) + '</p><div class="home-project-bottom"><strong>' + projectBudget(project) +
     '</strong><span>' + (project.date ? '희망 납품일 ' + escapeHtml(project.date) : '일정 협의') + '</span></div><a class="text-link" href="#project/' + escapeHtml(project.id) + '">의뢰 상세 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></article>').join("");
 }
