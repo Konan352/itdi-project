@@ -168,8 +168,8 @@ function renderDesignerSpotlight(index,focusTab=false,direction=0) {
   spotlightResizeObserver?.disconnect();
   spotlightIndex=index;
   const picks=[-3,-2,-1,0,1,2,3].map(offset=>({offset,i:((index+offset)%creatives.length+creatives.length)%creatives.length}));
-  const chevron='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>';
-  target.innerHTML='<div class="designer-carousel" role="region" aria-roledescription="캐러셀" aria-label="주목할 디자이너"><div class="designer-picks designer-carousel-viewport" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true"></span><span>'+item.name+'</span></button>';}).join("")+'</div><button type="button" class="designer-carousel-arrow previous" aria-label="이전 디자이너">'+chevron+'</button><button type="button" class="designer-carousel-arrow next" aria-label="다음 디자이너">'+chevron+'</button></div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p>'+escapeHtml(person.intro).replace('로고부터','<br>로고부터')+'</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
+  const chevron='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m16 3-9 9 9 9"/></svg>';
+  target.innerHTML='<div class="designer-carousel" role="region" aria-roledescription="캐러셀" aria-label="주목할 디자이너"><div class="designer-picks designer-carousel-viewport" aria-label="디자이너 선택">'+picks.map(({offset,i})=>{const item=creatives[i];return '<button type="button" data-designer-pick="'+i+'" data-pick-offset="'+offset+'" aria-label="'+item.name+' 선택" aria-pressed="'+(offset===0)+'"><span class="designer-pick-avatar pick-'+item.art+'" aria-hidden="true">'+art(item)+'</span><span>'+item.name+'</span></button>';}).join("")+'</div><button type="button" class="designer-carousel-arrow previous" aria-label="이전 디자이너">'+chevron+'</button><button type="button" class="designer-carousel-arrow next" aria-label="다음 디자이너">'+chevron+'</button></div><article class="designer-spotlight" aria-live="polite"><div class="spotlight-copy"><span class="spotlight-label">'+categoryName(person.category)+' · '+person.role+'</span><h3>'+person.name+'</h3><dl><div><dt>대표 작업</dt><dd>'+person.title+'</dd></div><div><dt>작업 범위</dt><dd>'+person.scope+'</dd></div></dl><p>'+escapeHtml(person.intro).replace('로고부터','<br>로고부터')+'</p><div class="actions">'+spotlightAction("#designer/"+person.id,"프로필 보기")+spotlightAction("#work/"+person.id,"작업사례 보기","outline")+'</div></div></article>';
   const carousel=target.querySelector('.designer-carousel');
   const viewport=target.querySelector('.designer-carousel-viewport');
   const buttons=[...viewport.querySelectorAll('[data-pick-offset]')];
@@ -185,7 +185,7 @@ function renderDesignerSpotlight(index,focusTab=false,direction=0) {
     const sideY=Number.parseFloat(getComputedStyle(carousel).getPropertyValue('--spotlight-side-y')) || 0;
     buttons.forEach(button=>{
       const offset=Number(button.dataset.pickOffset),shown=Math.abs(offset)<=limit;
-      const distance=visible===5 && Math.abs(offset)===1 ? Math.sign(offset)*outerDistance*(340/610) : offset*stepWidth;
+      const distance=visible===5 && Math.abs(offset)===1 ? Math.sign(offset)*outerDistance*(Number(getComputedStyle(carousel).getPropertyValue('--spotlight-inner-ratio')) || 340/610) : offset*stepWidth;
       button.style.transform='translate3d('+distance+'px,'+(offset===0?0:sideY)+'px,0)';
       button.style.opacity=shown?'1':'0';
       button.style.pointerEvents=shown?'auto':'none';
@@ -1274,10 +1274,16 @@ document.querySelector("#category-grid").innerHTML = [0,1,2,11,4,5,6,7,8,9,10,3,
   categoryIllustration(index) + '</span><span>' + label + '</span></a>'); }).join("") +
   '<a class="category category-all" href="#services"><span class="cat-icon">' + categoryIllustration(15) + '</span><span>전체보기</span></a>';
 renderDesignerSpotlight(0);
+function homeDesignCard(person) {
+  return '<article class="card portfolio-work home-design-card"><div class="portfolio-cover"><a class="portfolio-image-link" href="#work/' + person.id + '" aria-label="' + person.title + ' 작업사례 보기">' + art(person) + '</a><span class="home-design-category">' + categoryName(person.category) + '</span>' +
+    portfolioSaveButton(person) + '</div>' +
+    '<div class="card-body"><h3><a href="#work/' + person.id + '">' + person.title + '</a></h3><p class="home-design-intro">' + escapeHtml(person.intro) + '</p><p class="home-design-price">' + designerPrice(person) + '</p><a class="text-link" href="#designer/' + person.id + '">프로필 보기 <svg class="link-arrow" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a></div></article>';
+}
+
 function renderHomePortfolio(field = "") {
   const matches = creatives.filter(person => field === "" || [person.category, ...person.extra].includes(Number(field)));
   document.querySelector("#home-portfolio-grid").innerHTML = matches.length
-    ? '<div class="card-grid">' + matches.map(person => creativeCard(person,"portfolio")).join("") + '</div>'
+    ? '<div class="card-grid">' + matches.map(homeDesignCard).join("") + '</div>'
     : '<div class="empty"><h3>이 분야의 작업은 준비 중이에요</h3><p>다른 분야의 작업을 둘러보세요.</p>' + action("#portfolio/" + field,"포트폴리오에서 보기","outline") + '</div>';
   document.querySelectorAll("[data-home-field]").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.homeField === field)));
 }
