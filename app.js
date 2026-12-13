@@ -80,6 +80,10 @@ function myPage(role) {
   role=safeRole(role);
   const count=role === "client" ? draftProjects.length : previewRequests.length;
   accountShell(role,"overview","마이페이지",'<section class="account-welcome"><p class="eyebrow">'+previewRoles[role]+' WORKSPACE</p><h2>'+escapeHtml(profileFor(role).name)+'님, 반가워요.</h2><p>'+ (role === "client" ? '필요한 디자인을 의뢰하고 디자이너와 대화를 이어가세요.' : '나의 작업을 소개하고 새로운 프로젝트를 만나보세요.')+'</p>'+action(role === "client" ? "#request" : accountHref("profile",role),role === "client" ? "새 프로젝트 의뢰" : "프로필 관리")+'</section><div class="account-stats"><a href="'+accountHref(role === "client" ? "projects" : "requests",role)+'"><span>'+(role === "client"?'이 탭의 내 프로젝트':'받은 문의 예시')+'</span><strong>'+count+'</strong></a><a href="#messages"><span>새 메시지 예시</span><strong>'+previewUnread.size+'</strong></a><a href="'+accountHref("orders",role)+'"><span>수락한 견적 예시</span><strong>'+demoOrders.size+'</strong></a></div><section><div class="account-section-head"><h2>빠른 관리</h2><span>필요한 메뉴로 바로 이동하세요.</span></div><div class="account-shortcuts">'+previewMenus[role].filter(([key])=>!["overview","settings"].includes(key)).map(([key,label])=>'<a href="'+accountHref(key,role)+'"><span class="shortcut-mark" aria-hidden="true">'+({profile:"◉",messages:"✉",portfolio:"▧",requests:"▤",projects:"▦",services:"◇",orders:"▣",team:"♧",payouts:"₩"}[key]||"○")+'</span><strong>'+label+'</strong><small>'+({profile:"소개와 전문 분야를 정리해요",messages:"진행 중인 대화를 이어가요",portfolio:"대표 작업을 확인해요",requests:"문의 내용과 답변을 확인해요",projects:"프로젝트와 제안을 살펴봐요",services:"등록한 서비스를 확인해요",orders:"견적과 작업 흐름을 확인해요",team:"팀 구성을 관리해요",payouts:"정산 화면을 확인해요"}[key]||"")+'</small></a>').join("")+'</div></section>');
+  view.querySelector(".account-body").insertAdjacentHTML("beforeend",
+    '<section aria-labelledby="saved-designers-title"><div class="account-section-head"><h2 id="saved-designers-title">스크랩한 디자이너</h2>' +
+    '<a href="#designers">디자이너 찾기 ↗</a></div><div id="saved-designer-list" aria-live="polite"></div></section>');
+  renderSavedDesigners();
 }
 function managePage(key,role) {
   role=safeRole(role);
@@ -247,6 +251,80 @@ const demoMessages = new Map();
 const demoOrders = new Set();
 const savedWorkKey = "itdi-saved-portfolio";
 let savedWorks = readSavedWorks();
+const savedDesignerKey = "itdi-saved-designers";
+let savedDesigners = readSavedDesigners();
+
+function readSavedDesigners() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(savedDesignerKey) || "[]");
+    return new Set(Array.isArray(ids) ? ids.filter(id => creatives.some(person => person.id === id)) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function updateDesignerSaveButton(button, person) {
+  const saved = savedDesigners.has(person.id);
+  button.setAttribute("aria-pressed", String(saved));
+  button.setAttribute("aria-label", person.name + (saved ? " 스크랩 취소" : " 스크랩"));
+}
+
+function designerSaveButton(person) {
+  const saved = savedDesigners.has(person.id);
+  return '<button class="save-work save-designer" type="button" data-save-designer="' + person.id +
+    '" aria-pressed="' + saved + '" aria-label="' + escapeHtml(person.name) + (saved ? ' 스크랩 취소' : ' 스크랩') +
+    '"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4Z"/></svg></button>';
+}
+
+function designerPrice(person) {
+  return "￦" + number.format(person.budget) + "~";
+}
+
+function renderSavedDesigners() {
+  const list = view.querySelector("#saved-designer-list");
+  if (!list) return;
+  const people = [...savedDesigners].reverse().map(id => creatives.find(person => person.id === id));
+  list.innerHTML = people.length ? '<div class="saved-designer-grid">' + people.map(person =>
+    '<article class="saved-designer-card"><div class="portfolio-cover"><a class="saved-designer-art" href="#designer/' + person.id +
+    '" aria-label="' + escapeHtml(person.name) + ' 프로필 보기">' + art(person) + '</a>' + designerSaveButton(person) + '</div>' +
+    '<p>' + escapeHtml(categoryName(person.category)) + '</p><h3><a href="#designer/' + person.id + '">' + escapeHtml(person.name) +
+    '</a></h3><strong>' + designerPrice(person) + '</strong></article>').join("") + '</div>' :
+    '<p class="saved-designer-empty">디자이너 카드의 북마크 버튼을 누르면 여기에 표시돼요.</p>';
+}
+
+document.querySelector("#main").addEventListener("click", event => {
+  const button = event.target.closest("[data-save-designer]");
+  if (!button) return;
+  const person = creatives.find(item => item.id === button.dataset.saveDesigner);
+  if (!person) return;
+  const list = view.querySelector("#saved-designer-list");
+  const position = list ? [...list.querySelectorAll("[data-save-designer]")].indexOf(button) : -1;
+  const saved = !savedDesigners.has(person.id);
+  if (saved) savedDesigners.add(person.id);
+  else savedDesigners.delete(person.id);
+  try {
+    localStorage.setItem(savedDesignerKey, JSON.stringify([...savedDesigners]));
+  } catch {
+    // The selection remains available while this page is open.
+  }
+  updateDesignerSaveButton(button, person);
+  renderSavedDesigners();
+  if (position >= 0) {
+    const remaining = list.querySelectorAll("[data-save-designer]");
+    (remaining[Math.min(position,remaining.length - 1)] ?? list.parentElement.querySelector("a")).focus();
+  }
+  announce(saved ? "디자이너를 스크랩했어요." : "디자이너 스크랩을 취소했어요.");
+});
+
+window.addEventListener("storage", event => {
+  if (event.key !== savedDesignerKey && event.key !== null) return;
+  savedDesigners = readSavedDesigners();
+  view.querySelectorAll("[data-save-designer]").forEach(button => {
+    const person = creatives.find(item => item.id === button.dataset.saveDesigner);
+    if (person) updateDesignerSaveButton(button,person);
+  });
+  renderSavedDesigners();
+});
 
 function readSavedWorks() {
   try {
@@ -329,7 +407,10 @@ function action(href, label, style = "primary") {
 }
 
 function heading(code, title, description, back = "home", backLabel = "홈으로") {
-  return '<header class="page-head"><a class="back" href="#' + back + '">← ' + backLabel + '</a>' +
+  const backLink = back === "home"
+    ? '<a class="back home-back" href="#home" aria-label="홈으로"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM9 21v-7h6v7"/></svg></a>'
+    : '<a class="back" href="#' + back + '">← ' + backLabel + '</a>';
+  return '<header class="page-head">' + backLink +
     '<p class="eyebrow">' + code + '</p><h1 tabindex="-1">' + escapeHtml(title) + '</h1><p>' + description + '</p></header>';
 }
 
@@ -460,8 +541,9 @@ function designerCatalog(category) {
     get('.results').replaceChildren(...matches.map(person => {
       const card = document.createElement('article');
       card.className = 'result-card';
-      card.innerHTML = cover(person) + '<div class="result-info"><p class="work-title">' + person.title + '</p><p class="intro">' + person.intro + '</p><p class="price">' +
-        person.price + '</p><a class="profile-link" href="#designer/' + person.id + '" aria-label="' + person.name + ' 프로필 보기">프로필 보기 ↗</a></div>';
+      card.innerHTML = '<div class="portfolio-cover">' + cover(person) + designerSaveButton(person) +
+        '</div><div class="result-info"><p class="work-title">' + person.title + '</p><p class="intro">' + person.intro + '</p><p class="price">' +
+        designerPrice(person) + '</p><a class="profile-link" href="#designer/' + person.id + '" aria-label="' + person.name + ' 프로필 보기">프로필 보기 ↗</a></div>';
       return card;
     }));
   }
