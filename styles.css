@@ -1522,4 +1522,5 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   background: transparent;
 }
 #itdi-designers .save-designer[aria-pressed=true] { background: transparent; color: var(--brand-accent); }
-.save-designer[aria-pressed=true] svg { fill: #fff; }
+.save-work.save-designer svg { fill: #fff; }
+.save-work.save-designer[aria-pressed=true] svg { fill: var(--brand-accent); }
