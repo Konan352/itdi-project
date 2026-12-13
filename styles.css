@@ -639,7 +639,7 @@ h1, h2, h3 { line-height: 1.28; letter-spacing: -.038em; }
   color: var(--brand-accent);
   background: transparent;
 }
-.save-work svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; filter: drop-shadow(0 1px 2px #0005); }
+.save-work svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linejoin: round; }
 .save-work[aria-pressed="true"] svg { fill: var(--brand-accent); }
 .save-work:focus-visible { outline: 3px solid white; outline-offset: 2px; }
 .portfolio-author > .portfolio-avatar {
@@ -1513,3 +1513,5 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
 .saved-designer-empty { color: var(--muted); }
 #itdi-designers .save-work { padding: 0; border: 0; background: transparent; color: var(--brand-accent); }
 #itdi-designers .save-work[aria-pressed=true] { background: transparent; color: var(--brand-accent); }
+
+#main:has(> #sub-view:not([hidden]) > .itdi-auth) { background: #f4f5f5; }
