@@ -2428,7 +2428,8 @@ h3 {
 .button.outline {
   border-color: var(--line);
 }
-.button.outline:hover {
+.button.outline:hover,
+.site-header .button[href="#request"]:hover {
   box-shadow: none;
   transform: none;
 }
