@@ -51,6 +51,11 @@
 #home-view .home-portfolio .section-heading h2::before, #home-view .featured .section-heading h2::before { content:""; display:block; width:36px; height:4px; border-radius:3px; background:#27b597; margin-bottom:18px; }
 #home-view .home-work-filters { margin:22px 0 14px; }
 #home-view .home-work-filters button { border:1px solid #edf4f1; box-shadow:none; font-size:12px; }
+#home-view .home-work-filters button[aria-pressed="true"] {
+  background:var(--brand-mint);
+  border-color:var(--brand-mint);
+  color:#fff;
+}
 @media (hover:hover) {
   #home-view .home-work-filters button[aria-pressed="false"]:hover {
     background:color-mix(in srgb,var(--brand-mint) 10%,var(--paper));
