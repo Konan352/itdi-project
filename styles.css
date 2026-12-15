@@ -1357,7 +1357,6 @@ h3 {
   --muted: #52645f;
   --outline: #394940;
   --radius: 16px;
-  --offset-shadow: 3px 4px 0 var(--outline);
 }
 .wrap,
 .site-header .wrap,
@@ -1401,7 +1400,7 @@ h3 {
   background: var(--brand-surface);
   border: 1px solid var(--outline);
   border-radius: var(--radius);
-  box-shadow: var(--offset-shadow);
+  box-shadow: none;
 }
 .badge {
   color: var(--ink);
@@ -1456,7 +1455,7 @@ h3 {
   background: #efeaf9;
   border: 1px solid var(--outline);
   border-radius: var(--radius);
-  box-shadow: var(--offset-shadow);
+  box-shadow: none;
   overflow: hidden;
 }
 .hero-art img {
@@ -1623,7 +1622,7 @@ h3 {
 .situation-list {
   border: 1px solid var(--outline);
   border-radius: var(--radius);
-  box-shadow: var(--offset-shadow);
+  box-shadow: none;
   overflow: hidden;
   background: white;
 }
@@ -1656,7 +1655,7 @@ h3 {
   padding: 28px 32px;
   border: 1px solid var(--outline);
   border-radius: var(--radius);
-  box-shadow: var(--offset-shadow);
+  box-shadow: none;
   background: #e7f4ee;
 }
 .project-banner h2 {
@@ -1676,7 +1675,7 @@ h3 {
   border: 1px solid var(--outline);
   border-radius: var(--radius);
   background: white;
-  box-shadow: var(--offset-shadow);
+  box-shadow: none;
 }
 .steps li:nth-child(2) {
   background: #efeaf9;
@@ -1753,7 +1752,7 @@ h3 {
 }
 .work-feature .work-art {
   border: 1px solid var(--outline);
-  box-shadow: var(--offset-shadow);
+  box-shadow: none;
 }
 @media (min-width: 791px) {
   #home-view {
@@ -2376,7 +2375,6 @@ h3 {
   --outline: #dce5e1;
   --line: #e4ebe7;
   --radius: 20px;
-  --offset-shadow: none;
   --header-height: 80px;
 }
 .wrap,
@@ -2429,6 +2427,10 @@ h3 {
 }
 .button.outline {
   border-color: var(--line);
+}
+.button.outline:hover {
+  box-shadow: none;
+  transform: none;
 }
 .button.primary {
   color: white;

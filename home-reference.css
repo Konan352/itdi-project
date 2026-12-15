@@ -2186,7 +2186,6 @@
 }
 #home-view .featured .designer-carousel-arrow {
   opacity: 1;
-  pointer-events: auto;
   top: calc(var(--spotlight-size) / 2);
   border: 0;
   border-radius: 0;
@@ -2211,7 +2210,6 @@
 }
 #home-view .featured .designer-carousel-arrow:focus-visible {
   opacity: 1;
-  pointer-events: auto;
 }
 #home-view .featured .spotlight-copy {
   padding: calc(10 * var(--designer-unit)) 0 0;
