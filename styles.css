@@ -730,9 +730,6 @@ h3 {
   font-weight: 700;
   list-style: none;
 }
-.faq summary::-webkit-details-marker {
-  display: none;
-}
 .faq summary::after {
   content: "";
   width: 10px;
