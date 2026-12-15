@@ -51,6 +51,13 @@
 #home-view .home-portfolio .section-heading h2::before, #home-view .featured .section-heading h2::before { content:""; display:block; width:36px; height:4px; border-radius:3px; background:#27b597; margin-bottom:18px; }
 #home-view .home-work-filters { margin:22px 0 14px; }
 #home-view .home-work-filters button { border:1px solid #edf4f1; box-shadow:none; font-size:12px; }
+@media (hover:hover) {
+  #home-view .home-work-filters button[aria-pressed="false"]:hover {
+    background:color-mix(in srgb,var(--brand-mint) 10%,var(--paper));
+    border-color:var(--brand-mint);
+    color:var(--ink);
+  }
+}
 #home-view .home-portfolio .section-note, #home-view .home-projects .section-note { margin:0 0 16px; font-size:12px; color:#7b8986; }
 #home-view .home-portfolio .card-grid { gap:38px; }
 #home-view .home-portfolio .card { padding:10px; background:#fff; border:1px solid #f0f4f2; border-radius:24px; box-shadow:4px 6px 5px #1d342827; overflow:hidden; }
