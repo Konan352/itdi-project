@@ -569,35 +569,6 @@ function designerCatalog(category) {
   const dialog = get('dialog');
   const cards = browseDesigners();
   const featured = cards.concat(samples.map(([name, initials, category]) => ({name, initials, categories:[category]})));
-  const buttonSet = (selector, labels, callback) => {
-    const group = get(selector);
-    const buttons = labels.map((label, index) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = label;
-      button.onclick = () => { select(index); callback(index); };
-      group.append(button);
-      return button;
-    });
-    function select(index) {
-      buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
-    }
-    select(0);
-    return select;
-  };
-  const initialCategory = /^\d+$/.test(category) && Number(category) < categories.length ? Number(category) + 1 : 0;
-  applied.category = initialCategory;
-  const draft = {category:initialCategory, region:0, mode:0};
-  const setCategory = buttonSet('.categories', groups, index => { draft.category = index; });
-  const setRegion = buttonSet('.regions', regions, index => { draft.region = index; });
-  const setMode = buttonSet('.collaboration', modes, index => { draft.mode = index; });
-  const setFast = buttonSet('.fast', groups.slice(0, 9), index => {
-    applied.category = draft.category = index;
-    setCategory(index);
-    render();
-  });
-  setCategory(initialCategory);
-  setFast(initialCategory);
   function cover(person) {
     return '<div class="art">' + (person.id ? art(person) : person.initials) + '</div>';
   }
