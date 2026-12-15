@@ -520,7 +520,7 @@
 /* Designer spotlight: match the supplied 1920 × 950 section reference. */
 #home-view .featured {
   --designer-unit:clamp(.65px,calc((100svh - var(--screen-header-height,79px)) / 950),1px);
-  padding-block:calc(75 * var(--designer-unit)) calc(113 * var(--designer-unit));
+  padding-block:calc(42 * var(--designer-unit)) calc(92 * var(--designer-unit));
   background:linear-gradient(180deg,#fff 0%,#fff 15%,#e5f7ef 100%);
 }
 #home-view .featured .screen-content-designers {
@@ -535,18 +535,18 @@
 #home-view .featured .section-heading h2 + p { font-size:14px; margin-top:14px; line-height:1.5; }
 #home-view .featured .section-heading > .text-link { font-size:13px; padding-bottom:2px; }
 #home-view .featured .designer-carousel {
-  --spotlight-size:calc(300 * var(--designer-unit));
-  --spotlight-side-scale:.5333333333;
+  --spotlight-size:calc(314 * var(--designer-unit));
+  --spotlight-side-scale:.51;
   --spotlight-side-y:12;
   --spotlight-inner-ratio:.5458089669;
 }
-#home-view .featured .designer-carousel .designer-picks { width:calc(100% - 234px); height:calc(326 * var(--designer-unit)); margin-inline:auto; overflow:hidden; }
+#home-view .featured .designer-carousel .designer-picks { width:calc(100% - 234px); height:calc(340 * var(--designer-unit)); margin-inline:auto; overflow:hidden; }
 #home-view .featured .designer-carousel .designer-picks button[data-pick-offset] { top:calc(10 * var(--designer-unit)); height:var(--spotlight-size); }
 #home-view .featured .designer-carousel .designer-picks button[data-pick-offset] .designer-pick-avatar {
-  background:#d4efe3; opacity:1; border-radius:38%; box-shadow:0 0 0 13.125px #fff;
+  background:#d4efe3; opacity:1; border-radius:50%; box-shadow:0 0 0 11px #fff;
 }
 #home-view .featured .designer-carousel .designer-picks button[aria-pressed="true"] .designer-pick-avatar {
-  background:#bde5d4; border-radius:34%; box-shadow:0 0 0 7px #fff,0 0 0 9px #bce7d7;
+  background:#bde5d4; border-radius:50%; box-shadow:0 0 0 7px #fff,0 0 0 9px #bce7d7;
 }
 #home-view .featured .designer-carousel .designer-picks button > span:last-child {
   top:calc(249 * var(--designer-unit)); font-size:15px; line-height:1.5; color:#6b7774; font-weight:600;
@@ -569,9 +569,9 @@
   font-size:14px; line-height:26px; color:#8a9390; font-weight:400;
 }
 #home-view .featured .spotlight-copy .actions { margin-top:calc(34 * var(--designer-unit)); gap:8px; }
-#home-view .featured .spotlight-copy .button { width:180px; min-width:0; min-height:46px; padding:10px 18px; font-size:13px; }
+#home-view .featured .spotlight-copy .button { width:174px; min-width:0; min-height:46px; padding:10px 18px; font-size:13px; }
 @media (min-width:1200px) and (min-height:700px) {
-  #home-view .featured.home-panel { justify-content:center; padding-block:calc(75 * var(--designer-unit)) calc(113 * var(--designer-unit)); }
+  #home-view .featured.home-panel { justify-content:center; padding-block:calc(42 * var(--designer-unit)) calc(92 * var(--designer-unit)); }
 }
 @media (max-height:850px) and (min-width:1200px) {
   #home-view .featured .section-heading h2 { font-size:25px; }
@@ -583,7 +583,7 @@
   #home-view .featured .spotlight-copy .button { min-height:40px; }
 }
 @media (max-height:950px) and (min-height:700px) and (min-width:1200px) {
-  #home-view .featured.home-panel { padding-block:calc(55 * var(--designer-unit)) calc(57 * var(--designer-unit)); }
+  #home-view .featured.home-panel { padding-block:calc(32 * var(--designer-unit)) calc(57 * var(--designer-unit)); }
 }
 @media (max-width:790px) {
   #home-view .featured { --designer-unit:.75px; padding-block:48px; }
