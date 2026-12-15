@@ -1534,3 +1534,6 @@ h1, h2, h3 { font-weight:700; text-wrap:pretty; }
   .head { min-height: 68px; justify-content: space-between; }
   #home-view .section { padding-block: 65px; }
 }
+
+/* Keep link cues in color, weight and focus outlines. */
+a:any-link { text-decoration-line: none !important; }
