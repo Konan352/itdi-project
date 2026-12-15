@@ -308,6 +308,7 @@
   #home-view .collaboration-section .steps h3 { font-size:17px; margin:10px 0 8px; }
   #home-view .collaboration-section .steps p { font-size:13px; }
   #home-view .home-panel.home-faq-screen { min-height:calc(100svh - var(--screen-header-height,78px) - var(--screen-footer-height,160px)); padding-block:32px; }
+  html.home-paging .site-footer { scroll-snap-align:end; }
   #home-view .home-faq-screen .faq-layout { align-items:start; }
   #home-view .home-faq-screen summary { padding-block:19px; }
   #home-view .collaboration-section .step-art .itdi-brand-symbol { width:auto; height:100%; aspect-ratio:818 / 602; }
