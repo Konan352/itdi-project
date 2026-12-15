@@ -169,7 +169,7 @@
 .browse-card-body .browse-description { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .browse-card-body .browse-meta { color: var(--muted); font-size: 14px; line-height: 1.65; }
 .browse-card-body .browse-card-link { margin-top: auto; padding-top: 9px; color: var(--ink); font-size: 13px; font-weight: 600; }
-.browse-card-body a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.browse-card-body .browse-card-link:hover { color: var(--brand-mint); }
 .browse-project-actions { margin-top: 20px; }
 #itdi-designers .designer-featured { margin: 0 0 24px; padding: 18px; border-radius: 10px; background: var(--brand-surface); }
 
