@@ -560,27 +560,14 @@ function creativeCard(person, type) {
 }
 
 function designerCatalog(category) {
-  view.innerHTML = "<div id=\"itdi-designers\" class=\"browse-page\" lang=\"ko\">" + heading("DESIGNERS","디자이너 찾기","전문 분야와 대표 작업을 살펴보세요.") + "\n  <section class=\"designer-featured\" aria-labelledby=\"itdi-feature-title\">\n    <h2 id=\"itdi-feature-title\">이달의 디자이너</h2>\n    <div class=\"shelf\"></div>\n    <div class=\"pages\" aria-label=\"이달의 디자이너 페이지\"></div>\n  </section>\n  <section aria-label=\"디자이너 검색\">\n    <div class=\"designer-search-area\">\n    <form class=\"designer-search\">\n      <input type=\"search\" autocomplete=\"off\" aria-controls=\"itdi-search-history\" aria-label=\"디자이너 검색\" placeholder=\"원하는 디자이너를 찾아보세요\">\n      <button type=\"button\" class=\"filter-toggle\" aria-controls=\"itdi-filters\" aria-expanded=\"false\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h8m4 0h6M3 17h4m4 0h10\"/><circle cx=\"13\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg> 필터</button>\n      <button type=\"submit\" aria-label=\"검색\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg></button>\n    </form>\n    <div id=\"itdi-search-history\" class=\"designer-history\" aria-label=\"최근 검색어\" hidden></div>\n    </div>\n    <div class=\"chips fast browse-chips\" aria-label=\"빠른 분류\"></div>\n    <form id=\"itdi-filters\" hidden>\n      <div class=\"filter-heading\"><h2>상세 필터</h2><button type=\"button\" class=\"close-filter\" aria-label=\"필터 닫기\">×</button></div>\n      <fieldset><legend>분류</legend><div class=\"chips categories\"></div></fieldset>\n      <fieldset><legend>지역</legend><div class=\"chips regions\"></div></fieldset>\n      <fieldset><legend>예산</legend>\n        <div class=\"budget\"><label><input type=\"number\" name=\"min\" min=\"0\" step=\"any\" aria-label=\"최소 예산\" placeholder=\"최소 금액\"> 원</label><span>~</span><label><input type=\"number\" name=\"max\" min=\"0\" step=\"any\" aria-label=\"최대 예산\" placeholder=\"최대 금액\"> 원</label></div>\n        <div class=\"chips presets\"><button type=\"button\" data-max=\"500000\">50만 원 이하</button><button type=\"button\" data-max=\"1000000\">100만 원 이하</button><button type=\"button\" data-max=\"3000000\">300만 원 이하</button></div>\n      </fieldset>\n      <fieldset><legend>협업 방식</legend><div class=\"chips collaboration\"></div></fieldset>\n      <fieldset><legend>키워드</legend><input name=\"keyword\" type=\"search\" aria-label=\"키워드\" placeholder=\"디자이너, 작업 이름, 해시태그로 검색\"></fieldset>\n      <div class=\"designer-filter-actions\"><button type=\"reset\">초기화</button><button class=\"primary\" type=\"submit\">필터 적용</button></div>\n    </form>\n    <p class=\"status\" role=\"status\" hidden></p>\n    <div class=\"results browse-grid\"></div>\n  </section>\n  <dialog aria-labelledby=\"itdi-profile-title\"><form method=\"dialog\"><button aria-label=\"프로필 닫기\">×</button></form><div class=\"profile\"></div></dialog>\n</div>\n";
+  view.innerHTML = "<div id=\"itdi-designers\" class=\"browse-page\" lang=\"ko\">" + heading("DESIGNERS","디자이너 찾기","전문 분야와 대표 작업을 살펴보세요.") + "\n  <section class=\"designer-featured\" aria-labelledby=\"itdi-feature-title\">\n    <h2 id=\"itdi-feature-title\">이달의 디자이너</h2>\n    <div class=\"shelf\"></div>\n    <div class=\"pages\" aria-label=\"이달의 디자이너 페이지\"></div>\n  </section>\n  <section aria-label=\"디자이너 검색\">\n" + browseSearch('원하는 디자이너를 찾아보세요', '디자이너, 작업 이름, 해시태그로 검색') + "    <p class=\"status\" role=\"status\" hidden></p>\n    <div class=\"results browse-grid\"></div>\n  </section>\n  <dialog aria-labelledby=\"itdi-profile-title\"><form method=\"dialog\"><button aria-label=\"프로필 닫기\">×</button></form><div class=\"profile\"></div></dialog>\n</div>\n";
 
   const root = document.getElementById('itdi-designers');
   const get = selector => root.querySelector(selector);
-  const groups = ["전체", ...categories.map(([label]) => label)];
-  const regions = ['전체','서울','경기·인천','충청','경상','전라','강원','제주'];
-  const modes = ['전체','프리랜서','상주 디자이너','재택근무'];
-  const locationById = {morning:1, paper:2, field:1};
-  const modeById = {morning:1, paper:1, field:3};
+  const groups = ['전체', ...categories.map(([label]) => label)];
   const samples = [['스튜디오 여백','YB',1],['오브젝트 랩','OL',6],['레이어 디자인','LD',3],['선과 면','SM',7],['모노그래프','MG',2]];
-  const search = get('.designer-search input');
-  const filters = get('#itdi-filters');
-  const toggle = get('.filter-toggle');
   const dialog = get('dialog');
-  let applied = {category:0, region:0, mode:0, min:'', max:'', keyword:''};
-  const cards = creatives.map(person => ({
-    ...person,
-    categories: [person.category, ...person.extra].map(index => index + 1),
-    region: locationById[person.id],
-    mode: modeById[person.id]
-  }));
+  const cards = browseDesigners();
   const featured = cards.concat(samples.map(([name, initials, category]) => ({name, initials, categories:[category]})));
   const buttonSet = (selector, labels, callback) => {
     const group = get(selector);
@@ -636,19 +623,12 @@ function designerCatalog(category) {
       return tile;
     }));
   }
-  buttonSet('.pages', ['', '', ''], renderFeatured);
+  browseButtonSet(root, '.pages', ['', '', ''], renderFeatured);
   get('.pages').querySelectorAll('button').forEach((button, index) => button.setAttribute('aria-label', (index + 1) + '페이지'));
-  function render() {
-    const words = [search.value, applied.keyword].join(' ').trim().toLocaleLowerCase('ko').split(/\s+/).filter(Boolean);
-    const matches = cards.filter(person => {
-      const searchable = [person.name, person.title, person.intro, ...person.categories.map(index => groups[index])].join(' ').toLocaleLowerCase('ko');
-      return words.every(word => searchable.includes(word.replace(/^#/, ''))) &&
-        (!applied.category || person.categories.includes(applied.category)) &&
-        (!applied.region || person.region === applied.region) &&
-        (!applied.mode || person.mode === applied.mode) &&
-        (applied.min === '' || person.budget >= Number(applied.min)) &&
-        (applied.max === '' || person.budget <= Number(applied.max));
-    });
+  renderFeatured(0);
+  bindBrowseSearch(root, 'designer', (filter, matchesText) => {
+    const matches = cards.filter(person => matchesBrowseDesigner(person, filter) &&
+      matchesText([person.name, person.title, person.intro, ...person.categories.map(index => groups[index])].join(' ')));
     const status = get('.status');
     status.textContent = matches.length ? '' : '조건에 맞는 디자이너가 없어요.';
     status.hidden = matches.length > 0;
@@ -657,6 +637,75 @@ function designerCatalog(category) {
       description: person.intro, meta: designerPrice(person), href: "#designer/" + person.id,
       linkLabel: "프로필 보기", linkName: person.name + " 프로필 보기"
     })).join("");
+  }, category);
+
+}
+
+function browseCard({media = "", bookmark = "", category = "", title, description = "", meta = "", href, linkLabel, linkName = linkLabel}) {
+  return '<article class="browse-card">' +
+    (media ? '<div class="portfolio-cover browse-media"><a href="' + href + '" aria-label="' + escapeHtml(linkName) + '">' +
+      media + '</a>' + bookmark + '</div>' : '') +
+    '<div class="browse-card-body">' +
+    (category ? '<p class="browse-category">' + escapeHtml(category) + '</p>' : '') +
+    '<h2><a href="' + href + '">' + escapeHtml(title) + '</a></h2>' +
+    (description ? '<p class="browse-description">' + escapeHtml(description) + '</p>' : '') +
+    (meta ? '<p class="browse-meta">' + escapeHtml(meta) + '</p>' : '') +
+    '<a class="browse-card-link" href="' + href + '" aria-label="' + escapeHtml(linkName) + '">' +
+    escapeHtml(linkLabel) + ' ↗</a></div></article>';
+}
+
+function browseSearch(placeholder, keyword, peopleFilters = true) {
+  let markup = "    <div class=\"designer-search-area\">\n    <form class=\"designer-search\">\n      <input type=\"search\" autocomplete=\"off\" aria-controls=\"itdi-search-history\" aria-label=\"디자이너 검색\" placeholder=\"원하는 디자이너를 찾아보세요\">\n      <button type=\"button\" class=\"filter-toggle\" aria-controls=\"itdi-filters\" aria-expanded=\"false\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7h8m4 0h6M3 17h4m4 0h10\"/><circle cx=\"13\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/></svg> 필터</button>\n      <button type=\"submit\" aria-label=\"검색\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"10\" cy=\"10\" r=\"6\"/><path d=\"m15 15 5 5\"/></svg></button>\n    </form>\n    <div id=\"itdi-search-history\" class=\"designer-history\" aria-label=\"최근 검색어\" hidden></div>\n    </div>\n    <div class=\"chips fast browse-chips\" aria-label=\"빠른 분류\"></div>\n    <form id=\"itdi-filters\" hidden>\n      <div class=\"filter-heading\"><h2>상세 필터</h2><button type=\"button\" class=\"close-filter\" aria-label=\"필터 닫기\">×</button></div>\n      <fieldset><legend>분류</legend><div class=\"chips categories\"></div></fieldset>\n      <fieldset><legend>지역</legend><div class=\"chips regions\"></div></fieldset>\n      <fieldset><legend>예산</legend>\n        <div class=\"budget\"><label><input type=\"number\" name=\"min\" min=\"0\" step=\"any\" aria-label=\"최소 예산\" placeholder=\"최소 금액\"> 원</label><span>~</span><label><input type=\"number\" name=\"max\" min=\"0\" step=\"any\" aria-label=\"최대 예산\" placeholder=\"최대 금액\"> 원</label></div>\n        <div class=\"chips presets\"><button type=\"button\" data-max=\"500000\">50만 원 이하</button><button type=\"button\" data-max=\"1000000\">100만 원 이하</button><button type=\"button\" data-max=\"3000000\">300만 원 이하</button></div>\n      </fieldset>\n      <fieldset><legend>협업 방식</legend><div class=\"chips collaboration\"></div></fieldset>\n      <fieldset><legend>키워드</legend><input name=\"keyword\" type=\"search\" aria-label=\"키워드\" placeholder=\"디자이너, 작업 이름, 해시태그로 검색\"></fieldset>\n      <div class=\"designer-filter-actions\"><button type=\"reset\">초기화</button><button class=\"primary\" type=\"submit\">필터 적용</button></div>\n    </form>\n";
+  if (!peopleFilters) markup = markup.replace(/<fieldset><legend>(지역|협업 방식)<\/legend>.*?<\/fieldset>/g, '');
+  return '<div class="browse-controls">' + markup
+    .replace('aria-label="디자이너 검색" placeholder="원하는 디자이너를 찾아보세요"', 'aria-label="검색" placeholder="' + escapeHtml(placeholder) + '"')
+    .replace('디자이너, 작업 이름, 해시태그로 검색', escapeHtml(keyword)) + '</div>';
+}
+
+function browseButtonSet(root, selector, labels, callback) {
+  const group = root.querySelector(selector);
+  const buttons = labels.map((label, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = label;
+    button.onclick = () => { select(index); callback(index); };
+    group.append(button);
+    return button;
+  });
+  function select(index) {
+    buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  }
+  select(0);
+  return select;
+}
+
+function bindBrowseSearch(root, scope, onRender, category = '', peopleFilters = true) {
+  const get = selector => root.querySelector(selector);
+  const groups = ["전체", ...categories.map(([label]) => label)];
+  const regions = ['전체','서울','경기·인천','충청','경상','전라','강원','제주'];
+  const modes = ['전체','프리랜서','상주 디자이너','재택근무'];
+  const search = get('.designer-search input');
+  const filters = get('#itdi-filters');
+  const toggle = get('.filter-toggle');
+  let applied = {category:0, region:0, mode:0, min:'', max:'', keyword:''};
+  const buttonSet = (...args) => browseButtonSet(root, ...args);
+  const initialCategory = /^\d+$/.test(category) && Number(category) < categories.length ? Number(category) + 1 : 0;
+  applied.category = initialCategory;
+  const draft = {category:initialCategory, region:0, mode:0};
+  const setCategory = buttonSet('.categories', groups, index => { draft.category = index; });
+  const setRegion = peopleFilters ? buttonSet('.regions', regions, index => { draft.region = index; }) : () => {};
+  const setMode = peopleFilters ? buttonSet('.collaboration', modes, index => { draft.mode = index; }) : () => {};
+  const setFast = buttonSet('.fast', groups.slice(0, 9), index => {
+    applied.category = draft.category = index;
+    setCategory(index);
+    render();
+  });
+  setCategory(initialCategory);
+  setFast(initialCategory);
+  function render() {
+    const words = [search.value, applied.keyword].join(' ').trim().toLocaleLowerCase('ko').split(/\s+/)
+      .map(word => word.replace(/^#/, '')).filter(Boolean);
+    onRender(applied, text => words.every(word => text.toLocaleLowerCase('ko').includes(word)));
   }
   function setFilterOpen(open) {
     filters.hidden = !open;
@@ -668,7 +717,7 @@ function designerCatalog(category) {
   get('.close-filter').onclick = () => { setFilterOpen(false); toggle.focus(); };
   const searchArea = get('.designer-search-area');
   const historyPanel = get('#itdi-search-history');
-  const historyKey = 'itdi-designer-search-history';
+  const historyKey = 'itdi-' + scope + '-search-history';
   let recentSearches = [];
   try {
     const stored = JSON.parse(localStorage.getItem(historyKey) || '[]');
@@ -761,49 +810,30 @@ function designerCatalog(category) {
     toggle.focus();
     render();
   };
-  renderFeatured(0);
   render();
-
 }
 
-function browseCard({media = "", bookmark = "", category = "", title, description = "", meta = "", href, linkLabel, linkName = linkLabel}) {
-  return '<article class="browse-card">' +
-    (media ? '<div class="portfolio-cover browse-media"><a href="' + href + '" aria-label="' + escapeHtml(linkName) + '">' +
-      media + '</a>' + bookmark + '</div>' : '') +
-    '<div class="browse-card-body">' +
-    (category ? '<p class="browse-category">' + escapeHtml(category) + '</p>' : '') +
-    '<h2><a href="' + href + '">' + escapeHtml(title) + '</a></h2>' +
-    (description ? '<p class="browse-description">' + escapeHtml(description) + '</p>' : '') +
-    (meta ? '<p class="browse-meta">' + escapeHtml(meta) + '</p>' : '') +
-    '<a class="browse-card-link" href="' + href + '" aria-label="' + escapeHtml(linkName) + '">' +
-    escapeHtml(linkLabel) + ' ↗</a></div></article>';
-}
-
-function browseSearch(placeholder, category = "") {
-  return '<div class="browse-controls"><div class="browse-search-row">' +
-    '<input type="search" class="browse-search-input" aria-label="검색" placeholder="' + escapeHtml(placeholder) + '">' +
-    '<select class="browse-select" aria-label="디자인 분야">' + categoryOptions(category) + '</select></div>' +
-    '<div class="browse-chips" aria-label="빠른 분류">' +
-    [["","전체"], ...categories.slice(0,8).map(([label], index) => [String(index),label])]
-      .map(([value,label]) => '<button type="button" data-browse-field="' + value + '" aria-pressed="false">' + escapeHtml(label) + '</button>').join("") +
-    '</div></div>';
-}
-
-function bindBrowseSearch(render) {
-  const search = view.querySelector(".browse-search-input");
-  const category = view.querySelector(".browse-select");
-  const chips = [...view.querySelectorAll("[data-browse-field]")];
-  function update() {
-    chips.forEach(chip => chip.setAttribute("aria-pressed", String(chip.dataset.browseField === category.value)));
-    render(search.value.trim().toLowerCase(), category.value);
-  }
-  search.addEventListener("input", update);
-  category.addEventListener("change", update);
-  chips.forEach(chip => chip.addEventListener("click", () => {
-    category.value = chip.dataset.browseField;
-    update();
+function browseDesigners() {
+  const locationById = {morning:1, paper:2, field:1};
+  const modeById = {morning:1, paper:1, field:3};
+  return creatives.map(person => ({
+    ...person,
+    categories: [person.category, ...person.extra].map(index => index + 1),
+    region: locationById[person.id],
+    mode: modeById[person.id]
   }));
-  update();
+}
+
+function matchesBrowsePrice(min, max, filter) {
+  return (filter.min === '' || max >= Number(filter.min)) &&
+    (filter.max === '' || min <= Number(filter.max));
+}
+
+function matchesBrowseDesigner(person, filter) {
+  return (!filter.category || person.categories.includes(filter.category)) &&
+    (!filter.region || person.region === filter.region) &&
+    (!filter.mode || person.mode === filter.mode) &&
+    matchesBrowsePrice(person.budget, person.budget, filter);
 }
 
 function catalog(type, category = "") {
@@ -814,15 +844,12 @@ function catalog(type, category = "") {
   category = /^\d+$/.test(category) && Number(category) < categories.length ? String(Number(category)) : "";
   view.innerHTML = '<div class="browse-page">' +
     heading(isPortfolio ? "PORTFOLIO" : "SERVICES", title, description) +
-    browseSearch(isPortfolio ? "찾고 싶은 작업을 검색해보세요" : "원하는 디자인 서비스를 찾아보세요", category) +
+    browseSearch(isPortfolio ? "찾고 싶은 작업을 검색해보세요" : "원하는 디자인 서비스를 찾아보세요", "이름, 분야, 작업명으로 검색") +
     '<div class="browse-grid" id="catalog-results" aria-live="polite"></div></div>';
   const results = view.querySelector("#catalog-results");
-  bindBrowseSearch((query, field) => {
-    const matches = creatives.filter(person => {
-      const fields = [person.category, ...person.extra];
-      const searchable = [person.name, person.title, person.service, ...fields.map(categoryName)].join(" ").toLowerCase();
-      return (field === "" || fields.includes(Number(field))) && searchable.includes(query);
-    });
+  bindBrowseSearch(view, type, (filter, matchesText) => {
+    const matches = browseDesigners().filter(person => matchesBrowseDesigner(person, filter) &&
+      matchesText([person.name, person.title, person.service, person.intro, ...person.categories.map(index => categoryName(index - 1))].join(' ')));
     results.innerHTML = matches.length ? matches.map(person => browseCard({
       media: art(person), bookmark: isPortfolio ? portfolioSaveButton(person) : "",
       category: categoryName(person.category), title: isPortfolio ? person.title : person.service,
@@ -831,7 +858,7 @@ function catalog(type, category = "") {
       linkLabel: isPortfolio ? "작업사례 보기" : "서비스 상세 보기",
       linkName: (isPortfolio ? person.title + " 작업사례 보기" : person.service + " 서비스 상세 보기")
     })).join("") : '<div class="empty"><h2>검색 조건에 맞는 결과가 없어요</h2><p>검색어를 바꾸거나 전체 분야를 선택해보세요.</p></div>';
-  });
+  }, category);
 }
 
 function creativeDetail(type, id) {
@@ -1015,15 +1042,16 @@ function projectList(own) {
   const projects = own ? draftProjects : [...draftProjects, ...exampleProjects];
   view.innerHTML = '<div class="browse-page">' + heading("PROJECTS",own ? "내 프로젝트" : "프로젝트 찾기",
     own ? "이 탭에서 등록한 의뢰와 제안을 확인해요." : "모집 중인 디자인 프로젝트의 조건을 살펴보고 제안을 준비해요.") +
-    browseSearch("제목 또는 작업 내용으로 검색해보세요") +
+    browseSearch("제목 또는 작업 내용으로 검색해보세요", "프로젝트 제목, 분야, 작업 내용으로 검색", false) +
     '<div class="browse-grid" id="project-results" aria-live="polite"></div><div class="actions browse-project-actions">' +
     action("#request","프로젝트 의뢰") + action(own ? "#projects" : "#my-projects",own ? "프로젝트 찾기" : "내 프로젝트","outline") +
     '</div></div>';
   const results = view.querySelector("#project-results");
-  bindBrowseSearch((query, field) => {
+  bindBrowseSearch(view, own ? 'my-projects' : 'projects', (filter, matchesText) => {
     const matches = projects.filter(project =>
-      (field === "" || Number(field) === project.category) &&
-      (project.title + " " + project.description).toLowerCase().includes(query));
+      (!filter.category || filter.category === project.category + 1) &&
+      matchesBrowsePrice(project.min, project.max, filter) &&
+      matchesText([project.title, project.description, categoryName(project.category)].join(' ')));
     results.innerHTML = matches.length ? matches.map(project => browseCard({
       category: (project.selected !== undefined ? "디자이너 선정" : "모집 중") + " · " + categoryName(project.category),
       title: project.title, description: project.description,
@@ -1032,7 +1060,7 @@ function projectList(own) {
     })).join("") :
       '<section class="empty"><h2>' + (projects.length ? '조건에 맞는 프로젝트가 없어요' : '등록한 프로젝트가 없어요') +
       '</h2><p>' + (projects.length ? '검색어나 분야를 바꿔보세요.' : '프로젝트 의뢰 양식에서 예시 의뢰를 만들어보세요.') + '</p></section>';
-  });
+  }, '', false);
 }
 
 function projectDetail(id) {
