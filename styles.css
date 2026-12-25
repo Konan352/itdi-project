@@ -5899,6 +5899,7 @@ a:any-link {
 }
 
 /* Advertising dialog displayed above the entire account page. */
+html:has(.account-ad-preview) { scrollbar-gutter: stable; }
 html:has(.ad-page-dialog[open]) { overflow: hidden; }
 .ad-page-dialog {
   position: fixed;
