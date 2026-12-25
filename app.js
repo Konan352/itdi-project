@@ -267,7 +267,7 @@ function managePage(key, role) {
       role,
       "ads",
       "광고·구독",
-      '<iframe class="account-ad-preview" src="ad-subscription-preview.html?embedded=' + role +
+      '<iframe class="account-ad-preview" src="ad-subscription-preview.html?v=page-dialog-1&embedded=' + role +
         '" title="광고·구독 상품과 성과 미리보기"></iframe>',
     );
     return;
