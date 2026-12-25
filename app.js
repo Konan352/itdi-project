@@ -58,6 +58,7 @@ const previewMenus = {
     ["messages", "메시지"],
     ["orders", "작업·계약"],
     ["payouts", "정산"],
+    ["ads", "광고·구독"],
     ["settings", "내 정보 설정"],
   ],
   studio: [
@@ -71,6 +72,7 @@ const previewMenus = {
     ["messages", "통합 메시지"],
     ["orders", "작업·계약"],
     ["payouts", "정산 관리"],
+    ["ads", "광고·구독"],
     ["settings", "내 정보 설정"],
   ],
 };
@@ -259,6 +261,17 @@ function myPage(role) {
 }
 function managePage(key, role) {
   role = safeRole(role);
+  if (key === "ads") {
+    if (role === "client") return missing();
+    accountShell(
+      role,
+      "ads",
+      "광고·구독",
+      '<iframe class="account-ad-preview" src="ad-subscription-preview.html?embedded=' + role +
+        '" title="광고·구독 상품과 성과 미리보기"></iframe>',
+    );
+    return;
+  }
   const titles = {
     profile: role === "studio" ? "기업 프로필 관리" : "프로필 관리",
     settings: "내 정보 설정",
@@ -1427,6 +1440,7 @@ function designerCatalog(category) {
 ` +
     browseSearch("원하는 디자이너를 찾아보세요", "디자이너, 작업 이름, 해시태그로 검색") +
     `    <p class="status" role="status" hidden></p>
+    <div class="browse-ad-slot"></div>
     <div class="results browse-grid"></div>
   </section>
   <dialog aria-labelledby="itdi-profile-title"><form method="dialog"><button aria-label="프로필 닫기">×</button></form><div class="profile"></div></dialog>
@@ -1515,6 +1529,7 @@ function designerCatalog(category) {
       const status = get(".status");
       status.textContent = matches.length ? "" : "조건에 맞는 디자이너가 없어요.";
       status.hidden = matches.length > 0;
+      get(".browse-ad-slot").innerHTML = sampleAd(matches.find((person) => person.id === "morning"));
       get(".results").innerHTML = matches
         .map((person) =>
           browseCard({
@@ -1531,6 +1546,19 @@ function designerCatalog(category) {
         .join("");
     },
     category,
+  );
+}
+
+function sampleAd(person, work = false) {
+  if (!person) return "";
+  const title = work ? person.title : person.name;
+  const href = (work ? "#work/" : "#designer/") + person.id;
+  return (
+    '<aside class="sample-ad" aria-label="광고 노출 예시">' +
+    '<span class="sample-ad-badge">광고 예시</span><div><strong>' + escapeHtml(title) +
+    '</strong><small>' + escapeHtml(categoryName(person.category)) + '</small></div>' +
+    '<a class="button outline compact" href="' + href + '">' +
+    (work ? "작업사례 보기" : "프로필 보기") + ' ↗</a></aside>'
   );
 }
 
@@ -1837,6 +1865,7 @@ function catalog(type, category = "") {
       isPortfolio ? "찾고 싶은 작업을 검색해보세요" : "원하는 디자인 서비스를 찾아보세요",
       "이름, 분야, 작업명으로 검색",
     ) +
+    (isPortfolio ? '<div class="browse-ad-slot"></div>' : "") +
     '<div class="browse-grid" id="catalog-results" aria-live="polite"></div></div>';
   const results = view.querySelector("#catalog-results");
   bindBrowseSearch(
@@ -1856,6 +1885,9 @@ function catalog(type, category = "") {
             ].join(" "),
           ),
       );
+      if (isPortfolio) {
+        view.querySelector(".browse-ad-slot").innerHTML = sampleAd(matches.find((person) => person.id === "morning"), true);
+      }
       results.innerHTML = matches.length
         ? matches
             .map((person) =>
@@ -2064,6 +2096,7 @@ function recommend() {
     '</p><div class="actions">' +
     action("#home", "다시 입력", "outline") +
     '</div></section><section class="panel"><h2>추천 디자이너 예시</h2>' +
+    sampleAd(matching.find((item) => item.person.id === "morning")?.person) +
     (matching.length
       ? '<div class="card-grid">' +
         matching.map((item) => creativeCard({ ...item.person, intro: item.reason }, "designers")).join("") +
@@ -2595,6 +2628,13 @@ const screenChromeObserver = new ResizeObserver(() => {
 });
 screenChromeObserver.observe(header);
 screenChromeObserver.observe(screenFooter);
+
+window.addEventListener("message", (event) => {
+  const frame = document.querySelector(".account-ad-preview");
+  if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
+  const height = event.data?.adPreviewHeight;
+  if (Number.isInteger(height) && height > 0 && height < 20000) frame.style.height = height + "px";
+});
 
 function route(initial = false) {
   const [name, id, mode] = location.hash.slice(1).split("/");
