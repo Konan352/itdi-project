@@ -275,13 +275,13 @@ function managePage(key, role) {
       frame.srcdoc = [
         '<!doctype html><html lang="ko"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<title>잇디 광고·구독</title><link rel="stylesheet" href="ad-subscription.css">',
-        '<script defer src="ad-subscription-markup.js"></script>',
+        '<title>잇디 광고·구독</title><link rel="stylesheet" href="ad-subscription.css?v=markup-valid-1">',
+        '<script defer src="ad-subscription-markup.js?v=markup-valid-1"></script>',
         '<script defer src="ad-subscription.js"></script>',
         '</head><body></body></html>',
       ].join("");
     } else {
-      frame.src = "ad-subscription-preview.html?embedded=" + role;
+      frame.src = "ad-subscription-preview.html?v=markup-valid-1&embedded=" + role;
     }
     return;
   }
@@ -750,7 +750,7 @@ function renderDesignerSpotlight(index, focusTab = false, direction = 0) {
   const chevron =
     '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="m16 3-9 9 9 9"/></svg>';
   target.innerHTML =
-    '<div class="designer-carousel" role="region" aria-roledescription="캐러셀" aria-label="주목할 디자이너"><div class="designer-picks designer-carousel-viewport" aria-label="디자이너 선택">' +
+    '<div class="designer-carousel" role="region" aria-roledescription="캐러셀" aria-label="주목할 디자이너"><div class="designer-picks designer-carousel-viewport" role="group" aria-label="디자이너 선택">' +
     picks
       .map(({ offset, i }) => {
         const item = creatives[i];
@@ -766,7 +766,7 @@ function renderDesignerSpotlight(index, focusTab = false, direction = 0) {
           '"><span class="designer-pick-avatar pick-' +
           item.art +
           '" aria-hidden="true">' +
-          art(item) +
+          art(item, "span") +
           "</span><span>" +
           item.name +
           "</span></button>"
@@ -1370,12 +1370,12 @@ function heading(code, title, description, back = "home", backLabel = "홈으로
   );
 }
 
-function art(person) {
+function art(person, element = "div") {
   const image =
     person.art === "coffee"
       ? '<img src="assets/morning-fold.png" alt="커피 컵, 원두 봉투, 메뉴 카드로 구성한 카페 브랜딩 예시" loading="lazy">'
       : posters[person.art];
-  return '<div class="work-art ' + person.art + '">' + image + "<span>예시 작업</span></div>";
+  return "<" + element + ' class="work-art ' + person.art + '">' + image + "<span>예시 작업</span></" + element + ">";
 }
 
 function creativeCard(person, type) {

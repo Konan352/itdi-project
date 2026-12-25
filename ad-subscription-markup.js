@@ -34,9 +34,7 @@ const adSubscriptionMarkup = `<header
           ><span class="menu-item">포트폴리오 관리</span><span class="menu-item">받은 문의·견적</span
           ><span class="menu-item">메시지</span><span class="menu-item">작업·계약</span
           ><span class="menu-item">정산</span><div class="menu-label">잇디 베타 기능</div
-          ><span class="menu-item active">광고·구독</span><span class="menu-item">내 정보 설정</span></aside
-        ><section
-          ><div class="beta"
+          ><span class="menu-item active">광고·구독</span><span class="menu-item">내 정보 설정</span></aside><div><div class="beta"
             ><div
               ><b>베타 기간에는 거래 수수료 0%</b
               ><p>2027년 3월 31일까지 · 이후 가격은 내부 검토안입니다.</p></div
@@ -50,12 +48,12 @@ const adSubscriptionMarkup = `<header
               ><small>진행 중 광고</small><strong>0건</strong><span>집행 전 예시 상태</span></div
             ></div
           ><div class="tabs" role="tablist"
-            ><button role="tab" data-tab="products" aria-selected="true">광고 상품</button
-            ><button role="tab" data-tab="ai" aria-selected="false">AI 매칭 광고</button
-            ><button role="tab" data-tab="plans" aria-selected="false">월 구독</button
-            ><button role="tab" data-tab="performance" aria-selected="false">광고 성과</button></div
+            ><button role="tab" id="tab-products" aria-controls="products" data-tab="products" aria-selected="true">광고 상품</button
+            ><button role="tab" id="tab-ai" aria-controls="ai" data-tab="ai" aria-selected="false">AI 매칭 광고</button
+            ><button role="tab" id="tab-plans" aria-controls="plans" data-tab="plans" aria-selected="false">월 구독</button
+            ><button role="tab" id="tab-performance" aria-controls="performance" data-tab="performance" aria-selected="false">광고 성과</button></div
           >
-          <section id="products" role="tabpanel"
+          <section id="products" role="tabpanel" aria-labelledby="tab-products"
             ><div class="title"
               ><div
                 ><h2>광고 상품을 선택하세요</h2
@@ -94,7 +92,7 @@ const adSubscriptionMarkup = `<header
               운영안입니다. 문의·계약 건수는 보장하지 않으며 할인은 중복 적용하지 않아요.</p
             ></section
           >
-          <section id="ai" role="tabpanel" hidden
+          <section id="ai" role="tabpanel" aria-labelledby="tab-ai" hidden
             ><div class="title"
               ><div
                 ><h2>AI 매칭 광고</h2
@@ -159,7 +157,7 @@ const adSubscriptionMarkup = `<header
               동일 광고 24시간 내 재과금은 제외해요. 클릭당 500~1,500원은 초기 가정입니다.</p
             ></section
           >
-          <section id="plans" role="tabpanel" hidden
+          <section id="plans" role="tabpanel" aria-labelledby="tab-plans" hidden
             ><div class="title"
               ><div
                 ><h2>월 구독 상품 비교</h2
@@ -175,7 +173,7 @@ const adSubscriptionMarkup = `<header
               영향을 주지 않아요. 하향 시 기존 작품과 계약은 유지하고 신규 등록만 제한하는 기획안입니다.</p
             ></section
           >
-          <section id="performance" role="tabpanel" hidden
+          <section id="performance" role="tabpanel" aria-labelledby="tab-performance" hidden
             ><div class="title"
               ><div><h2>광고 성과 보고서</h2><p class="muted">프로필 부스트 14일 · 기획안의 예시 수치</p></div
               ><span class="tag">보고서 예시</span></div
@@ -198,11 +196,7 @@ const adSubscriptionMarkup = `<header
             ><p class="notice"
               >유효 노출은 광고 면적 절반 이상이 1초 이상 화면에 표시된 경우부터 집계해요. 중복·스팸 문의
               제외, 30일 내 마지막 유효 광고 클릭에 기여 거래액을 배정하는 기준안입니다.</p
-            ></section
-          ></section
-        ></div
-      ></main
-    >
+            ></section></div></div></main>
     <main class="wrap" id="customer" hidden
       ><div class="heading"
         ><p class="eyebrow">ITDI · CUSTOMER VIEW</p><h1>고객 화면의 광고 노출</h1
@@ -217,7 +211,7 @@ const adSubscriptionMarkup = `<header
           ><div class="label">프리미엄 배너 · 메인 광고 영역</div
           ><div class="hero-ad"
             ><img src="assets/morning-fold.png" alt="모닝폴드 카페 브랜딩"><div
-              ><span class="ad">광고</span><h3>좋은 디자인으로, 브랜드의 시작을</h3
+              ><span class="ad">광고</span><h2>좋은 디자인으로, 브랜드의 시작을</h2
               ><p class="muted">모닝폴드 스튜디오 · 로고부터 패키지까지</p></div
             ><button class="btn">브랜드 보기 ↗</button></div
           ><p class="notice"
@@ -372,7 +366,7 @@ const adSubscriptionMarkup = `<header
     >
     <dialog id="modal" aria-labelledby="modal-title"
       ><form method="dialog"
-        ><h2 id="modal-title" style="margin: 0 0 7px; font-size: 21px"></h2
+        ><h2 id="modal-title" style="margin: 0 0 7px; font-size: 21px">광고·구독 상세</h2
         ><p class="muted" id="modal-description"></p
         ><div class="form-grid block" id="modal-fields"
           ><div class="field"
