@@ -267,9 +267,22 @@ function managePage(key, role) {
       role,
       "ads",
       "광고·구독",
-      '<iframe class="account-ad-preview" src="ad-subscription-preview.html?v=page-dialog-1&embedded=' + role +
-        '" title="광고·구독 상품과 성과 미리보기"></iframe>',
+      '<iframe class="account-ad-preview" title="광고·구독 상품과 성과 미리보기"></iframe>',
     );
+    const frame = view.querySelector(".account-ad-preview");
+    frame.dataset.embedded = role;
+    if (location.protocol === "file:") {
+      frame.srcdoc = [
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<title>잇디 광고·구독</title><link rel="stylesheet" href="ad-subscription.css">',
+        '<script defer src="ad-subscription-markup.js"></script>',
+        '<script defer src="ad-subscription.js"></script>',
+        '</head><body></body></html>',
+      ].join("");
+    } else {
+      frame.src = "ad-subscription-preview.html?embedded=" + role;
+    }
     return;
   }
   const titles = {
@@ -2628,13 +2641,6 @@ const screenChromeObserver = new ResizeObserver(() => {
 });
 screenChromeObserver.observe(header);
 screenChromeObserver.observe(screenFooter);
-
-window.addEventListener("message", (event) => {
-  const frame = document.querySelector(".account-ad-preview");
-  if (!frame || event.origin !== location.origin || event.source !== frame.contentWindow) return;
-  const height = event.data?.adPreviewHeight;
-  if (Number.isInteger(height) && height > 0 && height < 20000) frame.style.height = height + "px";
-});
 
 function route(initial = false) {
   const [name, id, mode] = location.hash.slice(1).split("/");

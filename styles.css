@@ -1368,17 +1368,12 @@ h3 {
 .head {
   gap: 34px;
 }
-.brand img {
-  width: 106px;
-}
+
 .main-nav,
 .account-nav {
   gap: 18px;
 }
-.main-nav a,
-.account-nav a {
-  font-size: 13px;
-}
+
 .home-screen {
   min-height: auto;
   display: block;
@@ -2371,12 +2366,7 @@ h3 {
   --radius: 20px;
   --header-height: 80px;
 }
-.wrap,
-.site-header .wrap,
-#home-view .wrap,
-.site-footer .wrap {
-  width: min(1240px, calc(100% - 80px));
-}
+
 .site-header {
   border-bottom: 1px solid var(--line);
   background: #fffffffa;
@@ -4534,12 +4524,7 @@ h2[tabindex="-1"]:focus {
   padding: 28px;
   box-shadow: 0 6px 16px #65517c08;
 }
-.join-options a:first-child {
-  border-left: 4px solid var(--brand-primary);
-}
-.join-options a:last-child {
-  border-left: 4px solid var(--brand-accent);
-}
+
 .home-screen-group .faq {
   background: #f7f9f8;
 }
@@ -5886,8 +5871,14 @@ a:any-link {
   border-radius: 12px;
   background: var(--brand-surface);
 }
-.sample-ad > div { flex: 1; min-width: 130px; }
-.sample-ad small { display: block; color: var(--muted); }
+.sample-ad > div {
+  flex: 1;
+  min-width: 130px;
+}
+.sample-ad small {
+  display: block;
+  color: var(--muted);
+}
 .sample-ad-badge {
   border: 1px solid var(--line);
   background: var(--paper);
@@ -5899,8 +5890,12 @@ a:any-link {
 }
 
 /* Advertising dialog displayed above the entire account page. */
-html:has(.account-ad-preview) { scrollbar-gutter: stable; }
-html:has(.ad-page-dialog[open]) { overflow: hidden; }
+html:has(.account-ad-preview) {
+  scrollbar-gutter: stable;
+}
+html:has(.ad-page-dialog[open]) {
+  overflow: hidden;
+}
 .ad-page-dialog {
   position: fixed;
   inset: 0;
@@ -5914,12 +5909,35 @@ html:has(.ad-page-dialog[open]) { overflow: hidden; }
   background: var(--paper);
   color: var(--ink);
 }
-.ad-page-dialog::backdrop { background: #20383466; }
-.ad-page-dialog .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 24px; }
-.ad-page-dialog .form-grid[hidden] { display: none; }
-.ad-page-dialog .muted { color: var(--muted); font-size: 13px; }
-.ad-page-dialog .notice { margin: 16px 0 0; padding: 13px 16px; border-radius: 10px; background: #f3f7f5; font-size: 12px; }
-.ad-page-dialog .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
+.ad-page-dialog::backdrop {
+  background: #20383466;
+}
+.ad-page-dialog .form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 24px;
+}
+.ad-page-dialog .form-grid[hidden] {
+  display: none;
+}
+.ad-page-dialog .muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ad-page-dialog .notice {
+  margin: 16px 0 0;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: #f3f7f5;
+  font-size: 12px;
+}
+.ad-page-dialog .modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 17px;
+}
 .ad-page-dialog .btn {
   border: 1px solid #cde5de;
   border-radius: 999px;
@@ -5931,8 +5949,17 @@ html:has(.ad-page-dialog[open]) { overflow: hidden; }
   font-weight: 650;
   cursor: pointer;
 }
-.ad-page-dialog .btn:hover { background: #eaf7f2; border-color: var(--brand-mint); }
-.ad-page-dialog .btn.primary { background: var(--brand-mint); border-color: var(--brand-mint); color: #fff; }
+.ad-page-dialog .btn:hover {
+  background: #eaf7f2;
+  border-color: var(--brand-mint);
+}
+.ad-page-dialog .btn.primary {
+  background: var(--brand-mint);
+  border-color: var(--brand-mint);
+  color: #fff;
+}
 @media (max-width: 480px) {
-  .ad-page-dialog .form-grid { grid-template-columns: 1fr; }
+  .ad-page-dialog .form-grid {
+    grid-template-columns: 1fr;
+  }
 }
