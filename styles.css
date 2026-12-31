@@ -5979,7 +5979,7 @@ html:has(.ad-page-dialog[open]) {
 .seller-dashboard .account-sidebar { padding: 24px 16px; }
 .seller-dashboard .account-identity { border-bottom: 0; padding: 0; margin-bottom: 24px; }
 .seller-dashboard .account-avatar { width: 48px; height: 48px; border-radius: 50%; }
-.seller-dashboard .account-sidebar nav button {
+.seller-dashboard .account-sidebar nav a {
   display: block;
   width: 100%;
   border: 0;
@@ -5993,7 +5993,7 @@ html:has(.ad-page-dialog[open]) {
   font-weight: 650;
   cursor: pointer;
 }
-.seller-dashboard .account-sidebar nav button:is(:hover, [aria-current]) {
+.seller-dashboard .account-sidebar nav a:is(:hover, [aria-current]) {
   color: var(--brand-text);
   background: var(--brand-surface);
 }
@@ -6052,10 +6052,14 @@ html:has(.ad-page-dialog[open]) {
 @media (max-width: 790px) {
   .seller-dashboard.account-layout { grid-template-columns: minmax(0, 1fr); }
   .seller-dashboard .account-sidebar nav { display: flex; flex-wrap: wrap; gap: 4px; }
-  .seller-dashboard .account-sidebar nav button { width: auto; }
+  .seller-dashboard .account-sidebar nav a { width: auto; }
   .seller-dashboard .account-sidebar nav .seller-exit { margin: 6px 0 0; }
   .seller-dashboard .account-identity { display: flex; align-items: center; gap: 10px; text-align: left; margin-bottom: 14px; }
   .seller-dashboard .account-avatar { flex: none; margin: 0; }
   .seller-dashboard .account-welcome, .seller-dashboard .panel { padding: 22px; }
   .seller-account-facts, .seller-activities .account-shortcuts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
+
+.seller-ad-heading { margin-bottom: -10px; }
+.seller-ad-heading .eyebrow { margin: 0 0 4px; }
+.seller-ad-heading h2 { margin: 0; font-size: 23px; }

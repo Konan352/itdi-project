@@ -172,15 +172,25 @@ function accountShell(role, active, title, content) {
     content +
     "</div></div>";
 }
-function sellerDashboard(role) {
-  const profile = profileFor(role);
-  const focusedSections = [
-    ["seller-overview", "내 현황"],
-    ["seller-activities", "빠른 관리"],
-    ["seller-settings", "프로필 설정"],
-    ["seller-portfolio", "포트폴리오 관리"],
-    ["seller-beta", "베타 기능"],
+function sellerAccountLayout(role, active = "overview") {
+  view.querySelector(".account-layout").classList.add("seller-dashboard");
+  view.querySelector(".page-head").classList.add("seller-dashboard-head");
+  view.append(view.querySelector(":scope > .notice"), view.querySelector(".role-preview"));
+  const links = [
+    ["overview", "내 현황", accountHref("overview", role)],
+    ["activities", "빠른 관리", "#my/" + role + "/activities"],
+    ["settings", "프로필 설정", "#my/" + role + "/settings"],
+    ["portfolio", "포트폴리오 관리", accountHref("portfolio", role)],
+    ["ads", "베타 기능", accountHref("ads", role)],
   ];
+  view.querySelector(".account-sidebar nav").innerHTML =
+    links.map(([key, label, href]) =>
+      '<a href="' + href + '"' + (key === active ? ' aria-current="page"' : "") + '>' + label + '</a>',
+    ).join("") + '<a class="seller-exit" href="#home">미리보기 종료</a>';
+}
+
+function sellerDashboard(role, section) {
+  const profile = profileFor(role);
   const activityDescriptions = {
     profile: "소개, 경력, 전문 분야 및 활동 정보 관리",
     services: "판매 서비스 등록 및 수정",
@@ -252,25 +262,12 @@ function sellerDashboard(role) {
       <div id="saved-designer-list" aria-live="polite"></div>
     </section>
   `);
-  view.querySelector(".account-layout").classList.add("seller-dashboard");
-  view.append(view.querySelector(":scope > .notice"), view.querySelector(".role-preview"));
-  view.querySelector(".page-head").classList.add("seller-dashboard-head");
-  const sidebar = view.querySelector(".account-sidebar nav");
-  const sectionButtons = focusedSections.map(([id, label], index) =>
-    '<button type="button" data-section="' + id + '"' + (index === 0 ? ' aria-current="true"' : "") + '>' + label + '</button>',
-  ).join("");
-  sidebar.innerHTML = sectionButtons + '<a class="seller-exit" href="#home">미리보기 종료</a>';
-  sidebar.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-section]");
-    if (!button) return;
-    if (button.dataset.section === "seller-portfolio") {
-      location.hash = accountHref("portfolio", role);
-      return;
-    }
-    sidebar.querySelector("[aria-current]")?.removeAttribute("aria-current");
-    button.setAttribute("aria-current", "true");
-    view.querySelector("#" + button.dataset.section)?.scrollIntoView({ block: "start" });
-  });
+  sellerAccountLayout(role, section);
+  const targetSections = { activities: "seller-activities", settings: "seller-settings" };
+  if (Object.hasOwn(targetSections, section)) {
+    const target = view.querySelector("#" + targetSections[section]);
+    requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+  }
 
   const form = view.querySelector("#seller-settings-form");
   const settings = profile.contactSettings ?? { invoice: "", days: [], start: "09:00", end: "18:00" };
@@ -304,9 +301,9 @@ function sellerDashboard(role) {
   renderSavedPortfolio();
 }
 
-function myPage(role) {
+function myPage(role, section) {
   role = safeRole(role);
-  if (role !== "client") return sellerDashboard(role);
+  if (role !== "client") return sellerDashboard(role, section);
   const count = role === "client" ? draftProjects.length : previewRequests.length;
   accountShell(
     role,
@@ -399,9 +396,11 @@ function managePage(key, role) {
     accountShell(
       role,
       "ads",
-      "광고·구독",
-      '<iframe class="account-ad-preview" title="광고·구독 상품과 성과 미리보기"></iframe>',
+      "마이페이지",
+      '<section class="seller-ad-heading" aria-labelledby="seller-ad-title"><p class="eyebrow">잇디 베타 기능</p><h2 id="seller-ad-title">광고·구독</h2></section>' +
+        '<iframe class="account-ad-preview" title="광고·구독 상품과 성과 미리보기"></iframe>',
     );
+    sellerAccountLayout(role, "ads");
     const frame = view.querySelector(".account-ad-preview");
     frame.dataset.embedded = role;
     if (location.protocol === "file:") {
@@ -2845,7 +2844,7 @@ function route(initial = false) {
     else if (name === "inquiry") inquiry(id, mode);
     else if (["chat", "quote", "order"].includes(name)) tradePage(name, id);
     else if (name === "messages") messagesPage(id);
-    else if (name === "my") myPage(id);
+    else if (name === "my") myPage(id, mode);
     else if (name === "manage") managePage(id, mode);
     else if (name === "requests") requestInbox(id, mode);
     else if (name === "request-detail") requestThread(id, mode);
