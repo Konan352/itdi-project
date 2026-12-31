@@ -552,21 +552,12 @@
 /* Align the browse pages with the compact subpage layout. */
 .browse-page .page-head {
   display: grid;
-  grid-template-columns: minmax(0, max-content) 36px;
+  grid-template-columns: minmax(0, 1fr);
   justify-content: start;
   align-items: center;
-  column-gap: 8px;
   margin-bottom: 34px;
 }
-.browse-page .page-head .home-back {
-  grid-area: 1 / 2;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  margin: 0;
-}
-.browse-page .page-head .home-back svg { width: 19px; height: 19px; }
+.browse-page .page-head .home-back { display: none; }
 .browse-page .page-head h1 { grid-area: 1 / 1; margin: 0 0 4px; }
 .browse-page .page-head > p { grid-column: 1 / -1; }
 .browse-page .page-head .eyebrow { margin: 0 0 6px; }
