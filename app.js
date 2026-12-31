@@ -1550,8 +1550,10 @@ function designerCatalog(category) {
           browseCard({
             media: art(person),
             bookmark: designerSaveButton(person),
-            title: person.title,
+            title: person.name,
+            subtitle: person.title,
             description: person.intro,
+            tags: person.categories.map((index) => groups[index]),
             meta: designerPrice(person),
             href: "#designer/" + person.id,
             linkLabel: "프로필 보기",
@@ -1582,7 +1584,9 @@ function browseCard({
   bookmark = "",
   category = "",
   title,
+  subtitle = "",
   description = "",
+  tags = [],
   meta = "",
   href,
   linkLabel,
@@ -1608,7 +1612,13 @@ function browseCard({
     '">' +
     escapeHtml(title) +
     "</a></h2>" +
+    (subtitle ? '<p class="browse-card-subtitle">' + escapeHtml(subtitle) + "</p>" : "") +
     (description ? '<p class="browse-description">' + escapeHtml(description) + "</p>" : "") +
+    (tags.length
+      ? '<ul class="browse-card-tags" aria-label="전문 분야">' +
+        tags.map((tag) => "<li>" + escapeHtml(tag) + "</li>").join("") +
+        "</ul>"
+      : "") +
     (meta ? '<p class="browse-meta">' + escapeHtml(meta) + "</p>" : "") +
     '<a class="browse-card-link" href="' +
     href +
