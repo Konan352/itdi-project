@@ -172,8 +172,141 @@ function accountShell(role, active, title, content) {
     content +
     "</div></div>";
 }
+function sellerDashboard(role) {
+  const profile = profileFor(role);
+  const focusedSections = [
+    ["seller-overview", "내 현황"],
+    ["seller-activities", "빠른 관리"],
+    ["seller-settings", "프로필 설정"],
+    ["seller-portfolio", "포트폴리오 관리"],
+    ["seller-beta", "베타 기능"],
+  ];
+  const activityDescriptions = {
+    profile: "소개, 경력, 전문 분야 및 활동 정보 관리",
+    services: "판매 서비스 등록 및 수정",
+    portfolio: "작업물 등록 및 관리",
+    projects: "고객 의뢰 프로젝트 탐색",
+    requests: "고객이 보낸 문의와 견적 요청 확인",
+    messages: "고객 문의 및 채팅",
+    orders: "계약 및 진행 중인 작업",
+    payouts: "정산 화면 확인",
+    team: "팀원과 역할 관리",
+  };
+  const activities = previewMenus[role]
+    .filter(([key]) => Object.hasOwn(activityDescriptions, key))
+    .map(([key, label]) =>
+      '<a href="' + accountHref(key, role) + '"><strong>' + label +
+      '</strong><small>' + activityDescriptions[key] + '</small></a>',
+    )
+    .join("");
+  const days = ["월", "화", "수", "목", "금", "토", "일"];
+  const description = "프로필에서 한 줄 소개와 자기소개를 작성하고 공개 정보를 확인하세요.";
+  accountShell(role, "overview", "마이페이지", `
+    <section class="account-welcome" id="seller-overview" aria-labelledby="seller-welcome-title">
+      <p class="eyebrow">MY WORKSPACE</p>
+      <h2 id="seller-welcome-title">${escapeHtml(profile.name)}님, 안녕하세요.</h2>
+      <div class="seller-welcome-note"><strong>${previewRoles[role]} · 예시 계정</strong><p>${description}</p></div>
+      ${action(accountHref("profile", role), "프로필 확인")}
+    </section>
+    <dl class="seller-account-facts">
+      <div><dt>회원 유형</dt><dd>${previewRoles[role]}</dd></div>
+      <div><dt>이메일</dt><dd>예시 계정</dd></div>
+      <div><dt>닉네임</dt><dd>${escapeHtml(profile.name)}</dd></div>
+    </dl>
+    <section class="panel seller-settings" id="seller-settings" aria-labelledby="seller-settings-title">
+      <h2 id="seller-settings-title">프로필 설정</h2>
+      <p>공개 프로필에 표시할 연락 가능 정보와 세금계산서 발행 여부를 관리해요.</p>
+      <form id="seller-settings-form">
+        <label class="field">세금계산서 발행 여부<select name="invoice">
+          <option value="">미등록</option><option value="yes">발행 가능</option><option value="no">발행 불가</option>
+        </select></label>
+        <fieldset><legend>연락 가능 요일 · 한국 시간</legend><div class="seller-days">
+          ${days.map((day) => '<label><input type="checkbox" name="day" value="' + day + '"><span>' + day + '</span></label>').join("")}
+        </div></fieldset>
+        <button class="seller-clear-days" type="button">연락 시간 표시 해제</button>
+        <div class="seller-contact-hours" hidden>
+          <label class="field">시작 시간<input type="time" name="start"></label>
+          <label class="field">종료 시간<input type="time" name="end"></label>
+        </div>
+        <p>요일을 선택하면 시간을 설정할 수 있어요.</p>
+        <button class="button primary" type="submit">프로필 설정 저장</button>
+        <p class="seller-settings-status" role="status" hidden></p>
+      </form>
+    </section>
+    <section class="panel seller-activities" id="seller-activities" aria-labelledby="seller-activities-title">
+      <p class="eyebrow">WORKSPACE</p><h2 id="seller-activities-title">${previewRoles[role]} 활동 관리</h2>
+      <div class="account-shortcuts">${activities}</div>
+    </section>
+    <a class="seller-dashboard-link" id="seller-beta" href="${accountHref("ads", role)}">
+      <strong>잇디 베타 기능 및 관리 메뉴</strong><small>광고 상품, AI 매칭 광고, 월 구독과 광고 성과를 확인해요.</small>
+    </a>
+    <a class="seller-dashboard-link" href="${accountHref("settings", role)}">
+      <strong>계정 설정 ↗</strong><small>내 계정 정보를 확인해요.</small>
+    </a>
+    <section id="seller-portfolio" aria-labelledby="saved-portfolio-title">
+      <div class="account-section-head"><h2 id="saved-portfolio-title">스크랩한 포트폴리오</h2><a href="#portfolio">포트폴리오 찾기 ↗</a></div>
+      <div id="saved-portfolio-list" aria-live="polite"></div>
+    </section>
+    <section aria-labelledby="saved-designers-title">
+      <div class="account-section-head"><h2 id="saved-designers-title">스크랩한 디자이너</h2><a href="#designers">디자이너 찾기 ↗</a></div>
+      <div id="saved-designer-list" aria-live="polite"></div>
+    </section>
+  `);
+  view.querySelector(".account-layout").classList.add("seller-dashboard");
+  view.append(view.querySelector(":scope > .notice"), view.querySelector(".role-preview"));
+  view.querySelector(".page-head").classList.add("seller-dashboard-head");
+  const sidebar = view.querySelector(".account-sidebar nav");
+  const sectionButtons = focusedSections.map(([id, label], index) =>
+    '<button type="button" data-section="' + id + '"' + (index === 0 ? ' aria-current="true"' : "") + '>' + label + '</button>',
+  ).join("");
+  sidebar.innerHTML = sectionButtons + '<a class="seller-exit" href="#home">미리보기 종료</a>';
+  sidebar.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-section]");
+    if (!button) return;
+    if (button.dataset.section === "seller-portfolio") {
+      location.hash = accountHref("portfolio", role);
+      return;
+    }
+    sidebar.querySelector("[aria-current]")?.removeAttribute("aria-current");
+    button.setAttribute("aria-current", "true");
+    view.querySelector("#" + button.dataset.section)?.scrollIntoView({ block: "start" });
+  });
+
+  const form = view.querySelector("#seller-settings-form");
+  const settings = profile.contactSettings ?? { invoice: "", days: [], start: "09:00", end: "18:00" };
+  const dayInputs = [...form.querySelectorAll('[name="day"]')];
+  form.elements.invoice.value = settings.invoice;
+  form.elements.start.value = settings.start;
+  form.elements.end.value = settings.end;
+  dayInputs.forEach((input) => { input.checked = settings.days.includes(input.value); });
+  const updateHours = () => {
+    form.querySelector(".seller-contact-hours").hidden = !dayInputs.some((input) => input.checked);
+  };
+  updateHours();
+  form.addEventListener("change", updateHours);
+  form.querySelector(".seller-clear-days").onclick = () => {
+    dayInputs.forEach((input) => { input.checked = false; });
+    updateHours();
+  };
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    profile.contactSettings = {
+      invoice: form.elements.invoice.value,
+      days: dayInputs.filter((input) => input.checked).map((input) => input.value),
+      start: form.elements.start.value,
+      end: form.elements.end.value,
+    };
+    const status = form.querySelector(".seller-settings-status");
+    status.textContent = "이 탭에 예시 설정을 저장했어요.";
+    status.hidden = false;
+  };
+  renderSavedDesigners();
+  renderSavedPortfolio();
+}
+
 function myPage(role) {
   role = safeRole(role);
+  if (role !== "client") return sellerDashboard(role);
   const count = role === "client" ? draftProjects.length : previewRequests.length;
   accountShell(
     role,
