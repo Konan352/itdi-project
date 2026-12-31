@@ -5963,3 +5963,9 @@ html:has(.ad-page-dialog[open]) {
     grid-template-columns: 1fr;
   }
 }
+
+@media (min-width: 1101px) {
+  html:has(#sub-view:not([hidden])) { --header-height: 64px; }
+  html:has(#sub-view:not([hidden])) .site-header .head { min-height: 63px; }
+  html:has(#sub-view:not([hidden])) .site-header .button.compact { padding: 8px 18px; }
+}

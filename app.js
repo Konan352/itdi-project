@@ -1491,10 +1491,11 @@ function designerCatalog(category) {
         : '<p class="intro">예시 프로필</p>');
     dialog.showModal();
   }
+  const featuredPageSize = 5;
   function renderFeatured(page) {
     const shelf = get(".shelf");
-    const offset = page * 3;
-    const entries = featured.slice(offset).concat(featured.slice(0, offset));
+    const offset = page * featuredPageSize;
+    const entries = featured.slice(offset, offset + featuredPageSize);
     shelf.replaceChildren(
       ...entries.map((person) => {
         const tile = document.createElement(person.id ? "a" : "button");
@@ -1518,7 +1519,8 @@ function designerCatalog(category) {
       }),
     );
   }
-  browseButtonSet(root, ".pages", ["", "", ""], renderFeatured);
+  const pageLabels = Array(Math.ceil(featured.length / featuredPageSize)).fill("");
+  browseButtonSet(root, ".pages", pageLabels, renderFeatured);
   get(".pages")
     .querySelectorAll("button")
     .forEach((button, index) => button.setAttribute("aria-label", index + 1 + "페이지"));
