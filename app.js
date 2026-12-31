@@ -1455,8 +1455,12 @@ function designerCatalog(category) {
     `    <p class="status" role="status" hidden></p>
     <div class="browse-ad-slot"></div>
     <div class="results browse-grid"></div>
+    <section class="sample-designer-section" aria-labelledby="sample-designer-title" hidden>
+      <h2 id="sample-designer-title">기본 예시 프로필</h2>
+      <div class="sample-designer-grid browse-grid"></div>
+    </section>
   </section>
-  <dialog aria-labelledby="itdi-profile-title"><form method="dialog"><button aria-label="프로필 닫기">×</button></form><div class="profile"></div></dialog>
+  <dialog aria-labelledby="itdi-profile-title"><form method="dialog"><button aria-label="프로필 닫기">×</button></form><div class="profile"><h2 id="itdi-profile-title">예시 프로필</h2></div></dialog>
 </div>
 `;
 
@@ -1464,19 +1468,19 @@ function designerCatalog(category) {
   const get = (selector) => root.querySelector(selector);
   const groups = ["전체", ...categories.map(([label]) => label)];
   const samples = [
-    ["스튜디오 여백", "YB", 1],
-    ["오브젝트 랩", "OL", 6],
-    ["레이어 디자인", "LD", 3],
-    ["선과 면", "SM", 7],
-    ["모노그래프", "MG", 2],
-  ];
+    ["스튜디오 여백", 1],
+    ["오브젝트 랩", 6],
+    ["레이어 디자인", 3],
+    ["선과 면", 7],
+    ["모노그래프", 2],
+  ].map(([name, category]) => ({ name, categories: [category] }));
   const dialog = get("dialog");
   const cards = browseDesigners();
-  const featured = cards.concat(
-    samples.map(([name, initials, category]) => ({ name, initials, categories: [category] })),
-  );
+  const featured = cards.concat(samples);
+  const placeholderAvatar = '<img src="assets/designer-placeholder-avatar.png" alt="">';
+  const placeholderCover = '<img class="sample-designer-cover" src="assets/designer-placeholder-cover.png" alt="">';
   function cover(person) {
-    return '<div class="art">' + (person.id ? art(person) : person.initials) + "</div>";
+    return '<div class="art">' + (person.id ? art(person) : placeholderCover) + "</div>";
   }
   function showProfile(person) {
     get(".profile").innerHTML =
@@ -1511,7 +1515,7 @@ function designerCatalog(category) {
             ? person.art === "coffee"
               ? '<img src="assets/morning-fold.png" alt="">'
               : posters[person.art]
-            : person.initials) +
+            : placeholderAvatar) +
           "</span><small>" +
           person.name +
           "</small>";
@@ -1541,9 +1545,28 @@ function designerCatalog(category) {
             ].join(" "),
           ),
       );
+      const matchingSamples = samples.filter(
+        (person) => matchesBrowseDesigner(person, filter) && matchesText(person.name + " " + groups[person.categories[0]]),
+      );
+      get(".sample-designer-section").hidden = matchingSamples.length === 0;
+      get(".sample-designer-grid").replaceChildren(
+        ...matchingSamples.map((person) => {
+          const card = document.createElement("article");
+          card.className = "browse-card sample-designer-card";
+          card.innerHTML =
+            placeholderCover +
+            '<div class="browse-card-body"><div class="sample-designer-heading"><h3>' + escapeHtml(person.name) +
+            '</h3><span class="tag">예시 프로필</span></div><p class="browse-category">' +
+            escapeHtml(groups[person.categories[0]]) +
+            '</p><button type="button" class="browse-card-link">프로필 보기 ↗</button></div>';
+          card.querySelector("button").onclick = () => showProfile(person);
+          return card;
+        }),
+      );
       const status = get(".status");
-      status.textContent = matches.length ? "" : "조건에 맞는 디자이너가 없어요.";
-      status.hidden = matches.length > 0;
+      const hasResults = matches.length > 0 || matchingSamples.length > 0;
+      status.textContent = hasResults ? "" : "조건에 맞는 디자이너가 없어요.";
+      status.hidden = hasResults;
       get(".browse-ad-slot").innerHTML = sampleAd(matches.find((person) => person.id === "morning"));
       get(".results").innerHTML = matches
         .map((person) =>
