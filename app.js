@@ -189,13 +189,13 @@ function sellerDashboard(role) {
     requests: "고객이 보낸 문의와 견적 요청 확인",
     messages: "고객 문의 및 채팅",
     orders: "계약 및 진행 중인 작업",
-    payouts: "정산 화면 확인",
+    payouts: "정산 내역과 안내 확인",
     team: "팀원과 역할 관리",
   };
   const activities = previewMenus[role]
     .filter(([key]) => Object.hasOwn(activityDescriptions, key))
     .map(([key, label]) =>
-      '<a href="' + accountHref(key, role) + '"><strong>' + label +
+      '<a href="' + accountHref(key, role) + '"><strong>' + ({ portfolio: "포트폴리오", payouts: "정산 안내 ↗" }[key] || label) +
       '</strong><small>' + activityDescriptions[key] + '</small></a>',
     )
     .join("");
@@ -234,7 +234,7 @@ function sellerDashboard(role) {
       </form>
     </section>
     <section class="panel seller-activities" id="seller-activities" aria-labelledby="seller-activities-title">
-      <p class="eyebrow">WORKSPACE</p><h2 id="seller-activities-title">${previewRoles[role]} 활동 관리</h2>
+      <p class="eyebrow">${role === "studio" ? "STUDIO" : "DESIGNER"}</p><h2 id="seller-activities-title">${previewRoles[role]} 활동 관리</h2>
       <div class="account-shortcuts">${activities}</div>
     </section>
     <a class="seller-dashboard-link" id="seller-beta" href="${accountHref("ads", role)}">
