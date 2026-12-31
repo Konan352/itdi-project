@@ -82,8 +82,9 @@
   display: block;
   margin-top: 6px;
   overflow-wrap: anywhere;
-  font-size: 11px;
-  font-weight: 650;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1rem;
 }
 :is(#itdi-designers, #sub-view :where(.browse-controls)) .pages {
   display: flex;
